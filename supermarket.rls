@@ -1,7 +1,13 @@
+
+% Supermarket Safety & Logistics - Stratified Logic Programming Knowledge Base
+
+% Stratum 0: Extensional Database (EDB / Facts)
+
 allergen(glutenCereals). allergen(crustaceans). allergen(eggs). allergen(fish).
 allergen(peanuts). allergen(soybeans). allergen(milk). allergen(listedNuts).
 allergen(celery). allergen(mustard). allergen(sesame). allergen(sulphites).
 allergen(lupin). allergen(molluscs).
+
 storageCondition(frozen). storageCondition(chilled). storageCondition(ambient).
 coldCondition(frozen). coldCondition(chilled).
 
@@ -192,10 +198,13 @@ requiredCheck(freezer1, auditDec). requiredCheck(deliCounter, auditDec).
 requiredCheck(cheeseCounter, auditDec). requiredCheck(freeFromFridge, auditDec).
 requiredCheck(coldRoom, auditDec).
 
+% Stratum 1: Core Classification, Topology & Ingredient Closure 
+
 stockItem(?P) :- ofType(?P, ?T).
 readyToEat(?P) :- ofType(?P, ?T), readyToEatType(?T).
 rawAnimal(?P) :- ofType(?P, ?T), rawAnimalType(?T).
 requiresCondition(?P, ?C) :- ofType(?P, ?T), typeRequiresCondition(?T, ?C).
+
 location(?L) :- supermarket(?L).
 location(?L) :- storeZone(?L).
 location(?L) :- storageUnit(?L).
@@ -204,8 +213,29 @@ location(?L) :- shelfLevel(?L).
 hasIngredient(?X, ?I) :- hasDirectIngredient(?X, ?I).
 hasIngredient(?X, ?J) :- hasDirectIngredient(?X, ?I), hasIngredient(?I, ?J).
 
+partOf(?X, ?Y) :- directPartOf(?X, ?Y).
+partOf(?X, ?Z) :- directPartOf(?X, ?Y), partOf(?Y, ?Z).
+
+storedIn(?P, ?L) :- storedOn(?P, ?L).
+storedIn(?P, ?Z) :- storedIn(?P, ?L), partOf(?L, ?Z).
+
+isBelow(?X, ?Y) :- directlyBelow(?X, ?Y).
+isBelow(?X, ?Z) :- directlyBelow(?X, ?Y), isBelow(?Y, ?Z).
+
+storedBelow(?P, ?Q) :- storedOn(?P, ?S1), isBelow(?S1, ?S2), storedOn(?Q, ?S2).
+
+touches(?P, ?Q) :- adjacentTo(?P, ?Q).
+touches(?P, ?Q) :- adjacentTo(?Q, ?P).
+
+% Stratum 2: Allergens, Dietary Classification & Recalls
+
+recalledBatch(?B) :- recallsBatch(?R, ?B).
+recalledProduct(?P) :- fromBatch(?P, ?B), recalledBatch(?B).
+supplierWithRecall(?S) :- suppliedBy(?B, ?S), recalledBatch(?B).
+
 containsAllergen(?X, ?A) :- hasDirectIngredient(?X, ?I), containsAllergen(?I, ?A).
 containsAllergen(?P, ?A) :- ofType(?P, ?T), containsAllergen(?T, ?A).
+
 hasAllergenRisk(?X, ?A) :- containsAllergen(?X, ?A).
 hasAllergenRisk(?X, ?A) :- mayContainAllergen(?X, ?A).
 hasAllergenRisk(?P, ?A) :- ofType(?P, ?T), hasAllergenRisk(?T, ?A).
@@ -215,34 +245,22 @@ hasAllergenRisk(?P, ?A) :- fromBatch(?P, ?B), recallsBatch(?R, ?B),
 vegetarianIngredient(?I) :- veganIngredient(?I).
 nonVegetarianType(?T) :- productType(?T), hasIngredient(?T, ?I), nonVegetarianIngredient(?I).
 hasLeaf(?T) :- productType(?T), hasIngredient(?T, ?I), leafIngredient(?I).
+
 notKnownVegetarianLeaf(?T) :- productType(?T), hasIngredient(?T, ?I),
     leafIngredient(?I), ~vegetarianIngredient(?I).
 notKnownVeganLeaf(?T) :- productType(?T), hasIngredient(?T, ?I),
     leafIngredient(?I), ~veganIngredient(?I).
+
 vegetarianType(?T) :- productType(?T), recipeGraphComplete(?T), hasLeaf(?T),
     ~notKnownVegetarianLeaf(?T).
 veganType(?T) :- productType(?T), recipeGraphComplete(?T), hasLeaf(?T),
     ~notKnownVeganLeaf(?T).
+
 vegetarianItem(?P) :- ofType(?P, ?T), vegetarianType(?T).
 veganItem(?P) :- ofType(?P, ?T), veganType(?T).
 nonVegetarianItem(?P) :- ofType(?P, ?T), nonVegetarianType(?T).
 
-riskFor(?P, ?C, ?A) :- stockItem(?P), hasAllergy(?C, ?A), hasAllergenRisk(?P, ?A).
-allergenInfoComplete(?P, ?A) :- ofType(?P, ?T), allergenInfoComplete(?T, ?A).
-noRecordedRiskFor(?P, ?C, ?A) :- stockItem(?P), hasAllergy(?C, ?A),
-    allergenInfoComplete(?P, ?A), ~hasAllergenRisk(?P, ?A).
-insufficientInfoFor(?P, ?C, ?A) :- stockItem(?P), hasAllergy(?C, ?A),
-    ~allergenInfoComplete(?P, ?A), ~hasAllergenRisk(?P, ?A).
-
-partOf(?X, ?Y) :- directPartOf(?X, ?Y).
-partOf(?X, ?Z) :- directPartOf(?X, ?Y), partOf(?Y, ?Z).
-storedIn(?P, ?L) :- storedOn(?P, ?L).
-storedIn(?P, ?Z) :- storedIn(?P, ?L), partOf(?L, ?Z).
-isBelow(?X, ?Y) :- directlyBelow(?X, ?Y).
-isBelow(?X, ?Z) :- directlyBelow(?X, ?Y), isBelow(?Y, ?Z).
-storedBelow(?P, ?Q) :- storedOn(?P, ?S1), isBelow(?S1, ?S2), storedOn(?Q, ?S2).
-touches(?P, ?Q) :- adjacentTo(?P, ?Q).
-touches(?P, ?Q) :- adjacentTo(?Q, ?P).
+% Stratum 3: Hazards, Contamination Propagation & Safety Alerts
 
 misstored(?P) :- requiresCondition(?P, ?X), coldCondition(?X),
     storedIn(?P, ?U), storageUnit(?U), providesCondition(?U, ?Y), ?X != ?Y.
@@ -265,12 +283,9 @@ possiblyContaminated(?P) :- contaminated(?P).
 possiblyContaminated(?Q) :- possiblyContaminated(?P), unsealed(?P), touches(?P, ?Q),
     unsealed(?Q), storedIn(?P, ?U), storedIn(?Q, ?U), storageUnit(?U).
 
-recalledBatch(?B) :- recallsBatch(?R, ?B).
-recalledProduct(?P) :- fromBatch(?P, ?B), recalledBatch(?B).
 productToRemove(?P) :- recalledProduct(?P).
 productToRemove(?P) :- pastUseBy(?P).
 
-supplierWithRecall(?S) :- suppliedBy(?B, ?S), recalledBatch(?B).
 productToInspect(?P) :- fromBatch(?P, ?B), suppliedBy(?B, ?S),
     supplierWithRecall(?S), ~recalledProduct(?P).
 
@@ -288,13 +303,22 @@ productWithAlert(?P) :- temperatureAlert(?P).
 productWithAlert(?P) :- crossContaminationRisk(?P).
 productWithAlert(?P) :- freeFromViolationProduct(?P).
 
+% Stratum 4: Customer Risk & Integrity / Anomaly Checks
+
+riskFor(?P, ?C, ?A) :- stockItem(?P), hasAllergy(?C, ?A), hasAllergenRisk(?P, ?A).
+allergenInfoComplete(?P, ?A) :- ofType(?P, ?T), allergenInfoComplete(?T, ?A).
+noRecordedRiskFor(?P, ?C, ?A) :- stockItem(?P), hasAllergy(?C, ?A),
+    allergenInfoComplete(?P, ?A), ~hasAllergenRisk(?P, ?A).
+insufficientInfoFor(?P, ?C, ?A) :- stockItem(?P), hasAllergy(?C, ?A),
+    ~allergenInfoComplete(?P, ?A), ~hasAllergenRisk(?P, ?A).
+
 shelfCycle(?S) :- isBelow(?S, ?S).
 shelfOrderAcrossUnits(?S1, ?S2) :- directlyBelow(?S1, ?S2), directPartOf(?S1, ?U1),
     directPartOf(?S2, ?U2), ?U1 != ?U2.
 dietConflict(?T) :- vegetarianType(?T), nonVegetarianType(?T).
 unitWithTwoConditions(?U) :- providesCondition(?U, ?X), providesCondition(?U, ?Y), ?X != ?Y.
-unitWithoutCondition(?U) :- storageUnit(?U), ~providesSome(?U).
 providesSome(?U) :- providesCondition(?U, ?X).
-itemWithoutLocation(?P) :- stockItem(?P), ~placed(?P).
+unitWithoutCondition(?U) :- storageUnit(?U), ~providesSome(?U).
 placed(?P) :- storedIn(?P, ?L).
+itemWithoutLocation(?P) :- stockItem(?P), ~placed(?P).
 recipeCycle(?I) :- hasIngredient(?I, ?I).
