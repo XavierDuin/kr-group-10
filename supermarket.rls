@@ -1,0 +1,300 @@
+allergen(glutenCereals). allergen(crustaceans). allergen(eggs). allergen(fish).
+allergen(peanuts). allergen(soybeans). allergen(milk). allergen(listedNuts).
+allergen(celery). allergen(mustard). allergen(sesame). allergen(sulphites).
+allergen(lupin). allergen(molluscs).
+storageCondition(frozen). storageCondition(chilled). storageCondition(ambient).
+coldCondition(frozen). coldCondition(chilled).
+
+productType(margheritaPizza). productType(vegetableNoodleBox).
+productType(caesarSalad). productType(satayChickenWrap).
+productType(fruitGummies). productType(honeyOatBar).
+productType(rawChickenBreast). productType(frozenPeas).
+productType(parmesanWedge). productType(mysteryPie).
+
+typeRequiresCondition(margheritaPizza, frozen).
+typeRequiresCondition(vegetableNoodleBox, chilled).
+typeRequiresCondition(caesarSalad, chilled).
+typeRequiresCondition(satayChickenWrap, chilled).
+typeRequiresCondition(fruitGummies, ambient).
+typeRequiresCondition(honeyOatBar, ambient).
+typeRequiresCondition(rawChickenBreast, chilled).
+typeRequiresCondition(frozenPeas, frozen).
+typeRequiresCondition(parmesanWedge, chilled).
+typeRequiresCondition(mysteryPie, ambient).
+
+readyToEatType(vegetableNoodleBox). readyToEatType(caesarSalad).
+readyToEatType(satayChickenWrap). readyToEatType(fruitGummies).
+readyToEatType(honeyOatBar). readyToEatType(parmesanWedge).
+rawAnimalType(rawChickenBreast).
+
+hasDirectIngredient(margheritaPizza, dough).
+hasDirectIngredient(margheritaPizza, mozzarella).
+hasDirectIngredient(margheritaPizza, tomatoSauce).
+hasDirectIngredient(vegetableNoodleBox, riceNoodles).
+hasDirectIngredient(vegetableNoodleBox, peas).
+hasDirectIngredient(vegetableNoodleBox, soySauce).
+hasDirectIngredient(caesarSalad, chickenMeat).
+hasDirectIngredient(caesarSalad, lettuce).
+hasDirectIngredient(caesarSalad, parmesan).
+hasDirectIngredient(caesarSalad, caesarDressing).
+hasDirectIngredient(satayChickenWrap, tortilla).
+hasDirectIngredient(satayChickenWrap, chickenMeat).
+hasDirectIngredient(satayChickenWrap, sataySauce).
+hasDirectIngredient(fruitGummies, sugar).
+hasDirectIngredient(fruitGummies, gelatin).
+hasDirectIngredient(honeyOatBar, oats).
+hasDirectIngredient(honeyOatBar, honey).
+hasDirectIngredient(honeyOatBar, sugar).
+hasDirectIngredient(rawChickenBreast, chickenMeat).
+hasDirectIngredient(frozenPeas, peas).
+hasDirectIngredient(parmesanWedge, parmesan).
+hasDirectIngredient(mysteryPie, wheatFlour).
+
+hasDirectIngredient(dough, wheatFlour). hasDirectIngredient(dough, water).
+hasDirectIngredient(dough, salt). hasDirectIngredient(dough, yeast).
+hasDirectIngredient(mozzarella, cowsMilk). hasDirectIngredient(mozzarella, microbialRennet).
+hasDirectIngredient(mozzarella, salt).
+hasDirectIngredient(parmesan, cowsMilk). hasDirectIngredient(parmesan, animalRennet).
+hasDirectIngredient(parmesan, salt).
+hasDirectIngredient(tomatoSauce, tomato). hasDirectIngredient(tomatoSauce, oliveOil).
+hasDirectIngredient(tomatoSauce, salt).
+hasDirectIngredient(caesarDressing, hensEgg). hasDirectIngredient(caesarDressing, anchovy).
+hasDirectIngredient(caesarDressing, oliveOil).
+hasDirectIngredient(soySauce, soybean). hasDirectIngredient(soySauce, wheatFlour).
+hasDirectIngredient(soySauce, salt). hasDirectIngredient(soySauce, water).
+hasDirectIngredient(sataySauce, peanut). hasDirectIngredient(sataySauce, soySauce).
+hasDirectIngredient(sataySauce, sugar).
+hasDirectIngredient(tortilla, wheatFlour). hasDirectIngredient(tortilla, water).
+hasDirectIngredient(tortilla, oliveOil). hasDirectIngredient(tortilla, salt).
+
+recipeGraphComplete(margheritaPizza). recipeGraphComplete(vegetableNoodleBox).
+recipeGraphComplete(caesarSalad). recipeGraphComplete(satayChickenWrap).
+recipeGraphComplete(fruitGummies). recipeGraphComplete(honeyOatBar).
+recipeGraphComplete(rawChickenBreast). recipeGraphComplete(frozenPeas).
+recipeGraphComplete(parmesanWedge).
+
+leafIngredient(wheatFlour). leafIngredient(oats). leafIngredient(water).
+leafIngredient(salt). leafIngredient(yeast). leafIngredient(sugar).
+leafIngredient(tomato). leafIngredient(oliveOil). leafIngredient(lettuce).
+leafIngredient(riceNoodles). leafIngredient(peas). leafIngredient(soybean).
+leafIngredient(peanut). leafIngredient(microbialRennet). leafIngredient(cowsMilk).
+leafIngredient(hensEgg). leafIngredient(honey). leafIngredient(chickenMeat).
+leafIngredient(anchovy). leafIngredient(gelatin). leafIngredient(animalRennet).
+
+veganIngredient(wheatFlour). veganIngredient(oats). veganIngredient(water).
+veganIngredient(salt). veganIngredient(yeast). veganIngredient(sugar).
+veganIngredient(tomato). veganIngredient(oliveOil). veganIngredient(lettuce).
+veganIngredient(riceNoodles). veganIngredient(peas). veganIngredient(soybean).
+veganIngredient(peanut). veganIngredient(microbialRennet).
+vegetarianIngredient(cowsMilk). vegetarianIngredient(hensEgg). vegetarianIngredient(honey).
+nonVegetarianIngredient(chickenMeat). nonVegetarianIngredient(anchovy).
+nonVegetarianIngredient(gelatin). nonVegetarianIngredient(animalRennet).
+
+containsAllergen(wheatFlour, glutenCereals). containsAllergen(oats, glutenCereals).
+containsAllergen(soybean, soybeans). containsAllergen(peanut, peanuts).
+containsAllergen(cowsMilk, milk). containsAllergen(hensEgg, eggs).
+containsAllergen(anchovy, fish).
+mayContainAllergen(honeyOatBar, listedNuts).
+
+allergenInfoComplete(margheritaPizza, peanuts). allergenInfoComplete(vegetableNoodleBox, peanuts).
+allergenInfoComplete(caesarSalad, peanuts). allergenInfoComplete(satayChickenWrap, peanuts).
+allergenInfoComplete(fruitGummies, peanuts). allergenInfoComplete(rawChickenBreast, peanuts).
+allergenInfoComplete(frozenPeas, peanuts).
+
+supermarket(store1).
+storeZone(chilledAisle). storeZone(frozenAisle). storeZone(freeFromAisle).
+storeZone(deli). storeZone(backroom).
+directPartOf(chilledAisle, store1). directPartOf(frozenAisle, store1).
+directPartOf(freeFromAisle, store1). directPartOf(deli, store1).
+directPartOf(backroom, store1).
+excludesAllergen(freeFromAisle, peanuts). excludesAllergen(freeFromAisle, listedNuts).
+
+storageUnit(fridgeA). storageUnit(fridgeB). storageUnit(freezer1).
+storageUnit(deliCounter). storageUnit(cheeseCounter). storageUnit(freeFromShelf).
+storageUnit(freeFromFridge). storageUnit(backroomShelf). storageUnit(coldRoom).
+directPartOf(fridgeA, chilledAisle). directPartOf(fridgeB, chilledAisle).
+directPartOf(freezer1, frozenAisle). directPartOf(deliCounter, deli).
+directPartOf(cheeseCounter, deli). directPartOf(freeFromShelf, freeFromAisle).
+directPartOf(freeFromFridge, freeFromAisle). directPartOf(backroomShelf, backroom).
+directPartOf(coldRoom, backroom).
+providesCondition(fridgeA, chilled). providesCondition(fridgeB, chilled).
+providesCondition(freezer1, frozen). providesCondition(deliCounter, chilled).
+providesCondition(cheeseCounter, chilled). providesCondition(freeFromShelf, ambient).
+providesCondition(freeFromFridge, chilled). providesCondition(backroomShelf, ambient).
+providesCondition(coldRoom, chilled).
+hasTemperatureStatus(fridgeA, withinRange). hasTemperatureStatus(fridgeB, tooWarm).
+hasTemperatureStatus(freezer1, withinRange).
+
+shelfLevel(fA1). shelfLevel(fA2). shelfLevel(fA3). shelfLevel(fB1).
+directPartOf(fA1, fridgeA). directPartOf(fA2, fridgeA). directPartOf(fA3, fridgeA).
+directPartOf(fB1, fridgeB).
+directlyBelow(fA1, fA2). directlyBelow(fA2, fA3).
+
+supplier(supplierA). supplier(supplierB). supplier(supplierC).
+suppliedBy(batch42, supplierB). suppliedBy(batch43, supplierB).
+suppliedBy(batch44, supplierC). suppliedBy(batch50, supplierA).
+suppliedBy(batch60, supplierA).
+recallsBatch(recall7, batch42). hasRecallReason(recall7, listeria).
+recallsBatch(recall9, batch50). hasRecallReason(recall9, undeclaredPeanut).
+concernsAllergen(undeclaredPeanut, peanuts).
+
+ofType(pizza_0412, margheritaPizza).      storedOn(pizza_0412, fA2).
+ofType(rawChicken_0102, rawChickenBreast). storedOn(rawChicken_0102, fA3).
+unsealed(rawChicken_0102).
+ofType(wrap_0088, satayChickenWrap).      storedOn(wrap_0088, fA1).
+unsealed(wrap_0088).                      fromBatch(wrap_0088, batch42).
+ofType(noodleBox_0012, vegetableNoodleBox). storedOn(noodleBox_0012, fA2).
+fromBatch(noodleBox_0012, batch60).
+ofType(wrap_0089, satayChickenWrap).      storedIn(wrap_0089, fridgeA).
+fromBatch(wrap_0089, batch43).
+
+ofType(pizza_0413, margheritaPizza).      storedIn(pizza_0413, freezer1).
+ofType(peas_0500, frozenPeas).            storedIn(peas_0500, freezer1).
+
+ofType(salad_0300, caesarSalad).          storedOn(salad_0300, fB1).
+ofType(gummies_0008, fruitGummies).       storedIn(gummies_0008, fridgeB).
+pastBestBefore(gummies_0008).
+
+ofType(rawChicken_0101, rawChickenBreast). storedIn(rawChicken_0101, deliCounter).
+unsealed(rawChicken_0101).                contaminatedWith(rawChicken_0101, salmonella).
+ofType(salad_0201, caesarSalad).          storedIn(salad_0201, deliCounter).
+unsealed(salad_0201).                     adjacentTo(rawChicken_0101, salad_0201).
+ofType(salad_0202, caesarSalad).          storedIn(salad_0202, deliCounter).
+pastUseBy(salad_0202).                    adjacentTo(rawChicken_0101, salad_0202).
+ofType(salad_0204, caesarSalad).          storedIn(salad_0204, deliCounter).
+unsealed(salad_0204).                     adjacentTo(salad_0201, salad_0204).
+ofType(parmesan_0600, parmesanWedge).     storedIn(parmesan_0600, cheeseCounter).
+unsealed(parmesan_0600).                  adjacentTo(salad_0204, parmesan_0600).
+
+ofType(gummies_0007, fruitGummies).       storedIn(gummies_0007, freeFromShelf).
+ofType(oatBar_0031, honeyOatBar).         storedIn(oatBar_0031, freeFromShelf).
+ofType(wrap_0090, satayChickenWrap).      storedIn(wrap_0090, freeFromFridge).
+fromBatch(wrap_0090, batch44).
+ofType(noodleBox_0015, vegetableNoodleBox). storedIn(noodleBox_0015, freeFromFridge).
+fromBatch(noodleBox_0015, batch50).
+
+ofType(noodleBox_0014, vegetableNoodleBox). storedIn(noodleBox_0014, backroomShelf).
+ofType(pie_0700, mysteryPie).             storedIn(pie_0700, backroomShelf).
+
+customer(alice). hasAllergy(alice, peanuts).
+
+audit(auditNov). audit(auditDec).
+checksUnit(check01, freezer1). partOfAudit(check01, auditNov). hasOutcome(check01, fail).
+checksUnit(check11, fridgeA). partOfAudit(check11, auditDec). hasOutcome(check11, pass).
+checksUnit(check12, fridgeB). partOfAudit(check12, auditDec). hasOutcome(check12, fail).
+checksUnit(check13, freezer1). partOfAudit(check13, auditDec). hasOutcome(check13, pass).
+checksUnit(check14, deliCounter). partOfAudit(check14, auditDec). hasOutcome(check14, pass).
+checksUnit(check15, cheeseCounter). partOfAudit(check15, auditDec). hasOutcome(check15, pass).
+checksUnit(check16, freeFromFridge). partOfAudit(check16, auditDec). hasOutcome(check16, pass).
+currentAudit(auditDec).
+requiredCheck(fridgeA, auditDec). requiredCheck(fridgeB, auditDec).
+requiredCheck(freezer1, auditDec). requiredCheck(deliCounter, auditDec).
+requiredCheck(cheeseCounter, auditDec). requiredCheck(freeFromFridge, auditDec).
+requiredCheck(coldRoom, auditDec).
+
+stockItem(?P) :- ofType(?P, ?T).
+readyToEat(?P) :- ofType(?P, ?T), readyToEatType(?T).
+rawAnimal(?P) :- ofType(?P, ?T), rawAnimalType(?T).
+requiresCondition(?P, ?C) :- ofType(?P, ?T), typeRequiresCondition(?T, ?C).
+location(?L) :- supermarket(?L).
+location(?L) :- storeZone(?L).
+location(?L) :- storageUnit(?L).
+location(?L) :- shelfLevel(?L).
+
+hasIngredient(?X, ?I) :- hasDirectIngredient(?X, ?I).
+hasIngredient(?X, ?J) :- hasDirectIngredient(?X, ?I), hasIngredient(?I, ?J).
+
+containsAllergen(?X, ?A) :- hasDirectIngredient(?X, ?I), containsAllergen(?I, ?A).
+containsAllergen(?P, ?A) :- ofType(?P, ?T), containsAllergen(?T, ?A).
+hasAllergenRisk(?X, ?A) :- containsAllergen(?X, ?A).
+hasAllergenRisk(?X, ?A) :- mayContainAllergen(?X, ?A).
+hasAllergenRisk(?P, ?A) :- ofType(?P, ?T), hasAllergenRisk(?T, ?A).
+hasAllergenRisk(?P, ?A) :- fromBatch(?P, ?B), recallsBatch(?R, ?B),
+    hasRecallReason(?R, ?H), concernsAllergen(?H, ?A).
+
+vegetarianIngredient(?I) :- veganIngredient(?I).
+nonVegetarianType(?T) :- productType(?T), hasIngredient(?T, ?I), nonVegetarianIngredient(?I).
+hasLeaf(?T) :- productType(?T), hasIngredient(?T, ?I), leafIngredient(?I).
+notKnownVegetarianLeaf(?T) :- productType(?T), hasIngredient(?T, ?I),
+    leafIngredient(?I), ~vegetarianIngredient(?I).
+notKnownVeganLeaf(?T) :- productType(?T), hasIngredient(?T, ?I),
+    leafIngredient(?I), ~veganIngredient(?I).
+vegetarianType(?T) :- productType(?T), recipeGraphComplete(?T), hasLeaf(?T),
+    ~notKnownVegetarianLeaf(?T).
+veganType(?T) :- productType(?T), recipeGraphComplete(?T), hasLeaf(?T),
+    ~notKnownVeganLeaf(?T).
+vegetarianItem(?P) :- ofType(?P, ?T), vegetarianType(?T).
+veganItem(?P) :- ofType(?P, ?T), veganType(?T).
+nonVegetarianItem(?P) :- ofType(?P, ?T), nonVegetarianType(?T).
+
+riskFor(?P, ?C, ?A) :- stockItem(?P), hasAllergy(?C, ?A), hasAllergenRisk(?P, ?A).
+allergenInfoComplete(?P, ?A) :- ofType(?P, ?T), allergenInfoComplete(?T, ?A).
+noRecordedRiskFor(?P, ?C, ?A) :- stockItem(?P), hasAllergy(?C, ?A),
+    allergenInfoComplete(?P, ?A), ~hasAllergenRisk(?P, ?A).
+insufficientInfoFor(?P, ?C, ?A) :- stockItem(?P), hasAllergy(?C, ?A),
+    ~allergenInfoComplete(?P, ?A), ~hasAllergenRisk(?P, ?A).
+
+partOf(?X, ?Y) :- directPartOf(?X, ?Y).
+partOf(?X, ?Z) :- directPartOf(?X, ?Y), partOf(?Y, ?Z).
+storedIn(?P, ?L) :- storedOn(?P, ?L).
+storedIn(?P, ?Z) :- storedIn(?P, ?L), partOf(?L, ?Z).
+isBelow(?X, ?Y) :- directlyBelow(?X, ?Y).
+isBelow(?X, ?Z) :- directlyBelow(?X, ?Y), isBelow(?Y, ?Z).
+storedBelow(?P, ?Q) :- storedOn(?P, ?S1), isBelow(?S1, ?S2), storedOn(?Q, ?S2).
+touches(?P, ?Q) :- adjacentTo(?P, ?Q).
+touches(?P, ?Q) :- adjacentTo(?Q, ?P).
+
+misstored(?P) :- requiresCondition(?P, ?X), coldCondition(?X),
+    storedIn(?P, ?U), storageUnit(?U), providesCondition(?U, ?Y), ?X != ?Y.
+
+temperatureAlert(?P) :- stockItem(?P), storedIn(?P, ?U), storageUnit(?U),
+    hasTemperatureStatus(?U, tooWarm).
+
+exposedRawSource(?Q) :- rawAnimal(?Q), unsealed(?Q).
+crossContaminationRisk(?P) :- readyToEat(?P), unsealed(?P),
+    storedBelow(?P, ?Q), exposedRawSource(?Q).
+crossContaminationRisk(?P) :- readyToEat(?P), unsealed(?P),
+    touches(?P, ?Q), exposedRawSource(?Q).
+
+freeFromViolation(?P, ?Z, ?A) :- stockItem(?P), storedIn(?P, ?Z),
+    excludesAllergen(?Z, ?A), hasAllergenRisk(?P, ?A).
+freeFromViolationProduct(?P) :- freeFromViolation(?P, ?Z, ?A).
+
+contaminated(?P) :- contaminatedWith(?P, ?H).
+possiblyContaminated(?P) :- contaminated(?P).
+possiblyContaminated(?Q) :- possiblyContaminated(?P), unsealed(?P), touches(?P, ?Q),
+    unsealed(?Q), storedIn(?P, ?U), storedIn(?Q, ?U), storageUnit(?U).
+
+recalledBatch(?B) :- recallsBatch(?R, ?B).
+recalledProduct(?P) :- fromBatch(?P, ?B), recalledBatch(?B).
+productToRemove(?P) :- recalledProduct(?P).
+productToRemove(?P) :- pastUseBy(?P).
+
+supplierWithRecall(?S) :- suppliedBy(?B, ?S), recalledBatch(?B).
+productToInspect(?P) :- fromBatch(?P, ?B), suppliedBy(?B, ?S),
+    supplierWithRecall(?S), ~recalledProduct(?P).
+
+checkedIn(?U, ?A) :- checksUnit(?C, ?U), partOfAudit(?C, ?A).
+uncheckedUnit(?U, ?A) :- requiredCheck(?U, ?A), ~checkedIn(?U, ?A).
+failedUnit(?U, ?A) :- checksUnit(?C, ?U), partOfAudit(?C, ?A), hasOutcome(?C, fail).
+failedInCurrentAudit(?U) :- currentAudit(?A), failedUnit(?U, ?A).
+uncheckedInCurrentAudit(?U) :- currentAudit(?A), uncheckedUnit(?U, ?A).
+
+productWithAlert(?P) :- productToRemove(?P).
+productWithAlert(?P) :- productToInspect(?P).
+productWithAlert(?P) :- contaminated(?P).
+productWithAlert(?P) :- misstored(?P).
+productWithAlert(?P) :- temperatureAlert(?P).
+productWithAlert(?P) :- crossContaminationRisk(?P).
+productWithAlert(?P) :- freeFromViolationProduct(?P).
+
+shelfCycle(?S) :- isBelow(?S, ?S).
+shelfOrderAcrossUnits(?S1, ?S2) :- directlyBelow(?S1, ?S2), directPartOf(?S1, ?U1),
+    directPartOf(?S2, ?U2), ?U1 != ?U2.
+dietConflict(?T) :- vegetarianType(?T), nonVegetarianType(?T).
+unitWithTwoConditions(?U) :- providesCondition(?U, ?X), providesCondition(?U, ?Y), ?X != ?Y.
+unitWithoutCondition(?U) :- storageUnit(?U), ~providesSome(?U).
+providesSome(?U) :- providesCondition(?U, ?X).
+itemWithoutLocation(?P) :- stockItem(?P), ~placed(?P).
+placed(?P) :- storedIn(?P, ?L).
+recipeCycle(?I) :- hasIngredient(?I, ?I).
