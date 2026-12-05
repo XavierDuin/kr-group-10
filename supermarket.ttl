@@ -1,0 +1,2369 @@
+@prefix : <http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety> .
+
+<http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#adjacentTo
+:adjacentTo rdf:type owl:ObjectProperty ,
+                     owl:SymmetricProperty ,
+                     owl:IrreflexiveProperty ;
+            rdfs:domain :Product ;
+            rdfs:range :Product .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#checksUnit
+:checksUnit rdf:type owl:ObjectProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :SafetyCheck ;
+            rdfs:range :StorageUnit .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#concernsAllergen
+:concernsAllergen rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Hazard ;
+                  rdfs:range :Allergen .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen
+:containsAllergen rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf :hasAllergenRisk ;
+                  rdfs:domain :FoodEntity ;
+                  rdfs:range :Allergen ;
+                  owl:propertyChainAxiom ( :hasDirectIngredient
+                                           :containsAllergen
+                                         ) .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#contaminatedWith
+:contaminatedWith rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Product ;
+                  rdfs:range :Hazard .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#directPartOf
+:directPartOf rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf :partOf ;
+              rdf:type owl:FunctionalProperty .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#directlyBelow
+:directlyBelow rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf :isBelow ;
+               rdf:type owl:AsymmetricProperty ,
+                        owl:IrreflexiveProperty .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen
+:excludesAllergen rdf:type owl:ObjectProperty ;
+                  rdfs:domain :StoreZone ;
+                  rdfs:range :Allergen .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromBatch
+:fromBatch rdf:type owl:ObjectProperty ,
+                    owl:FunctionalProperty ;
+           rdfs:domain :Product ;
+           rdfs:range :Batch .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromSupplier
+:fromSupplier rdf:type owl:ObjectProperty ;
+              rdfs:domain :Product ;
+              rdfs:range :Supplier ;
+              owl:propertyChainAxiom ( :fromBatch
+                                       :suppliedBy
+                                     ) .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk
+:hasAllergenRisk rdf:type owl:ObjectProperty ;
+                 rdfs:domain :FoodEntity ;
+                 rdfs:range :Allergen ;
+                 owl:propertyChainAxiom ( :fromBatch
+                                          [ owl:inverseOf :recallsBatch
+                                          ]
+                                          :hasRecallReason
+                                          :concernsAllergen
+                                        ) .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergy
+:hasAllergy rdf:type owl:ObjectProperty ;
+            rdfs:domain :Customer ;
+            rdfs:range :Allergen .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient
+:hasDirectIngredient rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf :hasIngredient ;
+                     rdfs:domain :FoodEntity ;
+                     rdfs:range :Ingredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasIngredient
+:hasIngredient rdf:type owl:ObjectProperty ,
+                        owl:TransitiveProperty ;
+               rdfs:domain :FoodEntity ;
+               rdfs:range :Ingredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasOutcome
+:hasOutcome rdf:type owl:ObjectProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :SafetyCheck ;
+            rdfs:range :CheckOutcome .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasRecallReason
+:hasRecallReason rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Recall ;
+                 rdfs:range :Hazard .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasTemperatureStatus
+:hasTemperatureStatus rdf:type owl:ObjectProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:domain :StorageUnit ;
+                      rdfs:range :TemperatureStatus .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#isBelow
+:isBelow rdf:type owl:ObjectProperty ,
+                  owl:TransitiveProperty ;
+         rdfs:domain :ShelfLevel ;
+         rdfs:range :ShelfLevel .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mayContainAllergen
+:mayContainAllergen rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf :hasAllergenRisk ;
+                    rdfs:domain :FoodEntity ;
+                    rdfs:range :Allergen .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#partOf
+:partOf rdf:type owl:ObjectProperty ,
+                 owl:TransitiveProperty ;
+        rdfs:domain :Location ;
+        rdfs:range :Location .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#partOfAudit
+:partOfAudit rdf:type owl:ObjectProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :SafetyCheck ;
+             rdfs:range :Audit .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#providesCondition
+:providesCondition rdf:type owl:ObjectProperty ;
+                   rdfs:domain :StorageUnit ;
+                   rdfs:range :StorageCondition .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recallsBatch
+:recallsBatch rdf:type owl:ObjectProperty ;
+              rdfs:domain :Recall ;
+              rdfs:range :Batch .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition
+:requiresCondition rdf:type owl:ObjectProperty ,
+                            owl:FunctionalProperty ;
+                   rdfs:domain :Product ;
+                   rdfs:range :StorageCondition .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedBelow
+:storedBelow rdf:type owl:ObjectProperty ;
+             rdfs:domain :Product ;
+             rdfs:range :Product ;
+             owl:propertyChainAxiom ( :storedOn
+                                      :isBelow
+                                      [ owl:inverseOf :storedOn
+                                      ]
+                                    ) .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn
+:storedIn rdf:type owl:ObjectProperty ;
+          rdfs:domain :Product ;
+          rdfs:range :Location ;
+          owl:propertyChainAxiom ( :storedIn
+                                   :partOf
+                                 ) .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedOn
+:storedOn rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf :storedIn ;
+          rdf:type owl:FunctionalProperty ;
+          rdfs:domain :Product ;
+          rdfs:range :ShelfLevel .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#suppliedBy
+:suppliedBy rdf:type owl:ObjectProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :Batch ;
+            rdfs:range :Supplier .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen
+:Allergen rdf:type owl:Class ;
+          owl:equivalentClass [ rdf:type owl:Class ;
+                                owl:oneOf ( :celery
+                                            :crustaceans
+                                            :eggs
+                                            :fish
+                                            :glutenCereals
+                                            :listedNuts
+                                            :lupin
+                                            :milk
+                                            :molluscs
+                                            :mustard
+                                            :peanuts
+                                            :sesame
+                                            :soybeans
+                                            :sulphites
+                                          )
+                              ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AllergenContainingProduct
+:AllergenContainingProduct rdf:type owl:Class ;
+                           owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                                      [ rdf:type owl:Restriction ;
+                                                                        owl:onProperty :containsAllergen ;
+                                                                        owl:someValuesFrom :Allergen
+                                                                      ]
+                                                                    ) ;
+                                                 rdf:type owl:Class
+                                               ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AmbientStorageUnit
+:AmbientStorageUnit rdf:type owl:Class ;
+                    owl:equivalentClass [ owl:intersectionOf ( :StorageUnit
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty :providesCondition ;
+                                                                 owl:hasValue :ambient
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Anchovy
+:Anchovy rdf:type owl:Class ;
+         rdfs:subClassOf [ owl:intersectionOf ( :AnimalDerivedIngredient
+                                                :NonVegetarianIngredient
+                                              ) ;
+                           rdf:type owl:Class
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :containsAllergen ;
+                           owl:hasValue :fish
+                         ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient
+:AnimalDerivedIngredient rdf:type owl:Class ;
+                         rdfs:subClassOf :Ingredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalRennet
+:AnimalRennet rdf:type owl:Class ;
+              rdfs:subClassOf [ owl:intersectionOf ( :AnimalDerivedIngredient
+                                                     :NonVegetarianIngredient
+                                                   ) ;
+                                rdf:type owl:Class
+                              ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Audit
+:Audit rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch
+:Batch rdf:type owl:Class ;
+       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :suppliedBy ;
+                         owl:someValuesFrom :Supplier
+                       ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#BiologicalHazard
+:BiologicalHazard rdf:type owl:Class ;
+                  rdfs:subClassOf :Hazard .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarDressing
+:CaesarDressing rdf:type owl:Class ;
+                rdfs:subClassOf [ owl:intersectionOf ( :CompositeIngredient
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :hasDirectIngredient ;
+                                                         owl:someValuesFrom :Anchovy
+                                                       ]
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :hasDirectIngredient ;
+                                                         owl:someValuesFrom :HensEgg
+                                                       ]
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :hasDirectIngredient ;
+                                                         owl:someValuesFrom :OliveOil
+                                                       ]
+                                                     ) ;
+                                  rdf:type owl:Class
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty :hasDirectIngredient ;
+                                  owl:allValuesFrom [ rdf:type owl:Class ;
+                                                      owl:unionOf ( :Anchovy
+                                                                    :HensEgg
+                                                                    :OliveOil
+                                                                  )
+                                                    ]
+                                ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarSalad
+:CaesarSalad rdf:type owl:Class ;
+             rdfs:subClassOf [ owl:intersectionOf ( :ReadyToEatProduct
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :CaesarDressing
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :ChickenMeat
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :Lettuce
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :Parmesan
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :requiresCondition ;
+                                                      owl:hasValue :chilled
+                                                    ]
+                                                  ) ;
+                               rdf:type owl:Class
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasDirectIngredient ;
+                               owl:allValuesFrom [ rdf:type owl:Class ;
+                                                   owl:unionOf ( :CaesarDressing
+                                                                 :ChickenMeat
+                                                                 :Lettuce
+                                                                 :Parmesan
+                                                               )
+                                                 ]
+                             ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CheckOutcome
+:CheckOutcome rdf:type owl:Class ;
+              owl:equivalentClass [ rdf:type owl:Class ;
+                                    owl:oneOf ( :fail
+                                                :pass
+                                              )
+                                  ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChickenMeat
+:ChickenMeat rdf:type owl:Class ;
+             rdfs:subClassOf [ owl:intersectionOf ( :AnimalDerivedIngredient
+                                                    :NonVegetarianIngredient
+                                                  ) ;
+                               rdf:type owl:Class
+                             ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChilledProduct
+:ChilledProduct rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :requiresCondition ;
+                                                             owl:hasValue :chilled
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient
+:CompositeIngredient rdf:type owl:Class ;
+                     rdfs:subClassOf [ owl:intersectionOf ( :Ingredient
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty :hasDirectIngredient ;
+                                                              owl:someValuesFrom :Ingredient
+                                                            ]
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ContaminatedProduct
+:ContaminatedProduct rdf:type owl:Class ;
+                     owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty :contaminatedWith ;
+                                                                  owl:someValuesFrom :Hazard
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] ;
+                     rdfs:subClassOf :PossiblyContaminatedProduct .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CowsMilk
+:CowsMilk rdf:type owl:Class ;
+          rdfs:subClassOf [ owl:intersectionOf ( :AnimalDerivedIngredient
+                                                 :VegetarianIngredient
+                                               ) ;
+                            rdf:type owl:Class
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :containsAllergen ;
+                            owl:hasValue :milk
+                          ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CrossContaminationRiskProduct
+:CrossContaminationRiskProduct rdf:type owl:Class ;
+                               owl:equivalentClass [ owl:intersectionOf ( :ReadyToEatProduct
+                                                                          :UnsealedProduct
+                                                                          [ rdf:type owl:Class ;
+                                                                            owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                                                            owl:onProperty :adjacentTo ;
+                                                                                            owl:someValuesFrom [ owl:intersectionOf ( :RawAnimalProduct
+                                                                                                                                      :UnsealedProduct
+                                                                                                                                    ) ;
+                                                                                                                 rdf:type owl:Class
+                                                                                                               ]
+                                                                                          ]
+                                                                                          [ rdf:type owl:Restriction ;
+                                                                                            owl:onProperty :storedBelow ;
+                                                                                            owl:someValuesFrom [ owl:intersectionOf ( :RawAnimalProduct
+                                                                                                                                      :UnsealedProduct
+                                                                                                                                    ) ;
+                                                                                                                 rdf:type owl:Class
+                                                                                                               ]
+                                                                                          ]
+                                                                                        )
+                                                                          ]
+                                                                        ) ;
+                                                     rdf:type owl:Class
+                                                   ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Customer
+:Customer rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Dough
+:Dough rdf:type owl:Class ;
+       rdfs:subClassOf [ owl:intersectionOf ( :CompositeIngredient
+                                              [ rdf:type owl:Restriction ;
+                                                owl:onProperty :hasDirectIngredient ;
+                                                owl:someValuesFrom :Salt
+                                              ]
+                                              [ rdf:type owl:Restriction ;
+                                                owl:onProperty :hasDirectIngredient ;
+                                                owl:someValuesFrom :Water
+                                              ]
+                                              [ rdf:type owl:Restriction ;
+                                                owl:onProperty :hasDirectIngredient ;
+                                                owl:someValuesFrom :WheatFlour
+                                              ]
+                                              [ rdf:type owl:Restriction ;
+                                                owl:onProperty :hasDirectIngredient ;
+                                                owl:someValuesFrom :Yeast
+                                              ]
+                                            ) ;
+                         rdf:type owl:Class
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasDirectIngredient ;
+                         owl:allValuesFrom [ rdf:type owl:Class ;
+                                             owl:unionOf ( :Salt
+                                                           :Water
+                                                           :WheatFlour
+                                                           :Yeast
+                                                         )
+                                           ]
+                       ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FailedCheck
+:FailedCheck rdf:type owl:Class ;
+             owl:equivalentClass [ owl:intersectionOf ( :SafetyCheck
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :hasOutcome ;
+                                                          owl:hasValue :fail
+                                                        ]
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FoodEntity
+:FoodEntity rdf:type owl:Class ;
+            owl:equivalentClass [ rdf:type owl:Class ;
+                                  owl:unionOf ( :Ingredient
+                                                :Product
+                                              )
+                                ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct
+:FreeFromViolationProduct rdf:type owl:Class ;
+                          rdfs:subClassOf :Product .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone
+:FreeFromZone rdf:type owl:Class ;
+              owl:equivalentClass [ owl:intersectionOf ( :StoreZone
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :excludesAllergen ;
+                                                           owl:someValuesFrom :Allergen
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Freezer
+:Freezer rdf:type owl:Class ;
+         owl:equivalentClass [ owl:intersectionOf ( :StorageUnit
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :providesCondition ;
+                                                      owl:hasValue :frozen
+                                                    ]
+                                                  ) ;
+                               rdf:type owl:Class
+                             ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FrozenPeas
+:FrozenPeas rdf:type owl:Class ;
+            rdfs:subClassOf [ owl:intersectionOf ( :Product
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :hasDirectIngredient ;
+                                                     owl:someValuesFrom :Peas
+                                                   ]
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :requiresCondition ;
+                                                     owl:hasValue :frozen
+                                                   ]
+                                                 ) ;
+                              rdf:type owl:Class
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasDirectIngredient ;
+                              owl:allValuesFrom :Peas
+                            ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FrozenProduct
+:FrozenProduct rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :requiresCondition ;
+                                                            owl:hasValue :frozen
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FruitGummies
+:FruitGummies rdf:type owl:Class ;
+              rdfs:subClassOf [ owl:intersectionOf ( :ReadyToEatProduct
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty :hasDirectIngredient ;
+                                                       owl:someValuesFrom :Gelatin
+                                                     ]
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty :hasDirectIngredient ;
+                                                       owl:someValuesFrom :Sugar
+                                                     ]
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty :requiresCondition ;
+                                                       owl:hasValue :ambient
+                                                     ]
+                                                   ) ;
+                                rdf:type owl:Class
+                              ] ,
+                              [ rdf:type owl:Class ;
+                                owl:complementOf [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasAllergenRisk ;
+                                                   owl:hasValue :peanuts
+                                                 ]
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :hasDirectIngredient ;
+                                owl:allValuesFrom [ rdf:type owl:Class ;
+                                                    owl:unionOf ( :Gelatin
+                                                                  :Sugar
+                                                                )
+                                                  ]
+                              ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Gelatin
+:Gelatin rdf:type owl:Class ;
+         rdfs:subClassOf [ owl:intersectionOf ( :AnimalDerivedIngredient
+                                                :NonVegetarianIngredient
+                                              ) ;
+                           rdf:type owl:Class
+                         ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard
+:Hazard rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#HensEgg
+:HensEgg rdf:type owl:Class ;
+         rdfs:subClassOf [ owl:intersectionOf ( :AnimalDerivedIngredient
+                                                :VegetarianIngredient
+                                              ) ;
+                           rdf:type owl:Class
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :containsAllergen ;
+                           owl:hasValue :eggs
+                         ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Honey
+:Honey rdf:type owl:Class ;
+       rdfs:subClassOf [ owl:intersectionOf ( :AnimalDerivedIngredient
+                                              :VegetarianIngredient
+                                            ) ;
+                         rdf:type owl:Class
+                       ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#HoneyOatBar
+:HoneyOatBar rdf:type owl:Class ;
+             rdfs:subClassOf [ owl:intersectionOf ( :ReadyToEatProduct
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :Honey
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :Oats
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :Sugar
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :mayContainAllergen ;
+                                                      owl:hasValue :listedNuts
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :requiresCondition ;
+                                                      owl:hasValue :ambient
+                                                    ]
+                                                  ) ;
+                               rdf:type owl:Class
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasDirectIngredient ;
+                               owl:allValuesFrom [ rdf:type owl:Class ;
+                                                   owl:unionOf ( :Honey
+                                                                 :Oats
+                                                                 :Sugar
+                                                               )
+                                                 ]
+                             ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient
+:Ingredient rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Lettuce
+:Lettuce rdf:type owl:Class ;
+         rdfs:subClassOf :VeganIngredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Location
+:Location rdf:type owl:Class ;
+          owl:disjointUnionOf ( :ShelfLevel
+                                :StorageUnit
+                                :StoreZone
+                                :Supermarket
+                              ) .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MargheritaPizza
+:MargheritaPizza rdf:type owl:Class ;
+                 rdfs:subClassOf [ owl:intersectionOf ( :Product
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :hasDirectIngredient ;
+                                                          owl:someValuesFrom :Dough
+                                                        ]
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :hasDirectIngredient ;
+                                                          owl:someValuesFrom :Mozzarella
+                                                        ]
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :hasDirectIngredient ;
+                                                          owl:someValuesFrom :TomatoSauce
+                                                        ]
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :requiresCondition ;
+                                                          owl:hasValue :frozen
+                                                        ]
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty :hasDirectIngredient ;
+                                   owl:allValuesFrom [ rdf:type owl:Class ;
+                                                       owl:unionOf ( :Dough
+                                                                     :Mozzarella
+                                                                     :TomatoSauce
+                                                                   )
+                                                     ]
+                                 ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MicrobialRennet
+:MicrobialRennet rdf:type owl:Class ;
+                 rdfs:subClassOf :VeganIngredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MisstoredProduct
+:MisstoredProduct rdf:type owl:Class ;
+                  owl:equivalentClass [ rdf:type owl:Class ;
+                                        owl:unionOf ( [ owl:intersectionOf ( :ChilledProduct
+                                                                             [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty :storedIn ;
+                                                                               owl:someValuesFrom [ owl:intersectionOf ( :StorageUnit
+                                                                                                                         [ rdf:type owl:Class ;
+                                                                                                                           owl:complementOf :Refrigerator
+                                                                                                                         ]
+                                                                                                                       ) ;
+                                                                                                    rdf:type owl:Class
+                                                                                                  ]
+                                                                             ]
+                                                                           ) ;
+                                                        rdf:type owl:Class
+                                                      ]
+                                                      [ owl:intersectionOf ( :FrozenProduct
+                                                                             [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty :storedIn ;
+                                                                               owl:someValuesFrom [ owl:intersectionOf ( :StorageUnit
+                                                                                                                         [ rdf:type owl:Class ;
+                                                                                                                           owl:complementOf :Freezer
+                                                                                                                         ]
+                                                                                                                       ) ;
+                                                                                                    rdf:type owl:Class
+                                                                                                  ]
+                                                                             ]
+                                                                           ) ;
+                                                        rdf:type owl:Class
+                                                      ]
+                                                    )
+                                      ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Mozzarella
+:Mozzarella rdf:type owl:Class ;
+            rdfs:subClassOf [ owl:intersectionOf ( :CompositeIngredient
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :hasDirectIngredient ;
+                                                     owl:someValuesFrom :CowsMilk
+                                                   ]
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :hasDirectIngredient ;
+                                                     owl:someValuesFrom :MicrobialRennet
+                                                   ]
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :hasDirectIngredient ;
+                                                     owl:someValuesFrom :Salt
+                                                   ]
+                                                 ) ;
+                              rdf:type owl:Class
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasDirectIngredient ;
+                              owl:allValuesFrom [ rdf:type owl:Class ;
+                                                  owl:unionOf ( :CowsMilk
+                                                                :MicrobialRennet
+                                                                :Salt
+                                                              )
+                                                ]
+                            ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MysteryPie
+:MysteryPie rdf:type owl:Class ;
+            rdfs:subClassOf [ owl:intersectionOf ( :Product
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :hasDirectIngredient ;
+                                                     owl:someValuesFrom :WheatFlour
+                                                   ]
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :requiresCondition ;
+                                                     owl:hasValue :ambient
+                                                   ]
+                                                 ) ;
+                              rdf:type owl:Class
+                            ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient
+:NonVegetarianIngredient rdf:type owl:Class ;
+                         rdfs:subClassOf [ owl:intersectionOf ( :Ingredient
+                                                                [ rdf:type owl:Class ;
+                                                                  owl:complementOf :VegetarianIngredient
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianProduct
+:NonVegetarianProduct rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasIngredient ;
+                                                                   owl:someValuesFrom :NonVegetarianIngredient
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      owl:disjointWith :VegetarianProduct .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Oats
+:Oats rdf:type owl:Class ;
+      rdfs:subClassOf :VeganIngredient ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :containsAllergen ;
+                        owl:hasValue :glutenCereals
+                      ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#OliveOil
+:OliveOil rdf:type owl:Class ;
+          rdfs:subClassOf :VeganIngredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Parmesan
+:Parmesan rdf:type owl:Class ;
+          rdfs:subClassOf [ owl:intersectionOf ( :CompositeIngredient
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :AnimalRennet
+                                                 ]
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :CowsMilk
+                                                 ]
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :Salt
+                                                 ]
+                                               ) ;
+                            rdf:type owl:Class
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasDirectIngredient ;
+                            owl:allValuesFrom [ rdf:type owl:Class ;
+                                                owl:unionOf ( :AnimalRennet
+                                                              :CowsMilk
+                                                              :Salt
+                                                            )
+                                              ]
+                          ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ParmesanWedge
+:ParmesanWedge rdf:type owl:Class ;
+               rdfs:subClassOf [ owl:intersectionOf ( :ReadyToEatProduct
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty :hasDirectIngredient ;
+                                                        owl:someValuesFrom :Parmesan
+                                                      ]
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty :requiresCondition ;
+                                                        owl:hasValue :chilled
+                                                      ]
+                                                    ) ;
+                                 rdf:type owl:Class
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasDirectIngredient ;
+                                 owl:allValuesFrom :Parmesan
+                               ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PastBestBeforeProduct
+:PastBestBeforeProduct rdf:type owl:Class ;
+                       rdfs:subClassOf :Product .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PastUseByProduct
+:PastUseByProduct rdf:type owl:Class ;
+                  rdfs:subClassOf :Product .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peanut
+:Peanut rdf:type owl:Class ;
+        rdfs:subClassOf :VeganIngredient ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :containsAllergen ;
+                          owl:hasValue :peanuts
+                        ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peas
+:Peas rdf:type owl:Class ;
+      rdfs:subClassOf :VeganIngredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PossiblyContaminatedProduct
+:PossiblyContaminatedProduct rdf:type owl:Class ;
+                             rdfs:subClassOf :Product .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product
+:Product rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductToInspect
+:ProductToInspect rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :fromSupplier ;
+                                                               owl:someValuesFrom :SupplierWithRecall
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductToRemove
+:ProductToRemove rdf:type owl:Class ;
+                 owl:equivalentClass [ rdf:type owl:Class ;
+                                       owl:unionOf ( :PastUseByProduct
+                                                     :RecalledProduct
+                                                   )
+                                     ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductWithAlert
+:ProductWithAlert rdf:type owl:Class ;
+                  owl:equivalentClass [ rdf:type owl:Class ;
+                                        owl:unionOf ( :ContaminatedProduct
+                                                      :CrossContaminationRiskProduct
+                                                      :FreeFromViolationProduct
+                                                      :MisstoredProduct
+                                                      :ProductToInspect
+                                                      :ProductToRemove
+                                                      :TemperatureAlertProduct
+                                                    )
+                                      ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawAnimalProduct
+:RawAnimalProduct rdf:type owl:Class ;
+                  rdfs:subClassOf :Product ;
+                  owl:disjointWith :ReadyToEatProduct .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawChickenBreast
+:RawChickenBreast rdf:type owl:Class ;
+                  rdfs:subClassOf [ owl:intersectionOf ( :RawAnimalProduct
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :hasDirectIngredient ;
+                                                           owl:someValuesFrom :ChickenMeat
+                                                         ]
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :requiresCondition ;
+                                                           owl:hasValue :chilled
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty :hasDirectIngredient ;
+                                    owl:allValuesFrom :ChickenMeat
+                                  ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct
+:ReadyToEatProduct rdf:type owl:Class ;
+                   rdfs:subClassOf :Product .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Recall
+:Recall rdf:type owl:Class ;
+        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :recallsBatch ;
+                          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :Batch
+                        ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RecalledBatch
+:RecalledBatch rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :Batch
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty [ owl:inverseOf :recallsBatch
+                                                                           ] ;
+                                                            owl:someValuesFrom :Recall
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RecalledProduct
+:RecalledProduct rdf:type owl:Class ;
+                 owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty :fromBatch ;
+                                                              owl:someValuesFrom :RecalledBatch
+                                                            ]
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Refrigerator
+:Refrigerator rdf:type owl:Class ;
+              owl:equivalentClass [ owl:intersectionOf ( :StorageUnit
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :providesCondition ;
+                                                           owl:hasValue :chilled
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RiceNoodles
+:RiceNoodles rdf:type owl:Class ;
+             rdfs:subClassOf :VeganIngredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck
+:SafetyCheck rdf:type owl:Class ;
+             rdfs:subClassOf [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :checksUnit ;
+                                                      owl:someValuesFrom :StorageUnit
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasOutcome ;
+                                                      owl:someValuesFrom :CheckOutcome
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :partOfAudit ;
+                                                      owl:someValuesFrom :Audit
+                                                    ]
+                                                  ) ;
+                               rdf:type owl:Class
+                             ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt
+:Salt rdf:type owl:Class ;
+      rdfs:subClassOf :VeganIngredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SatayChickenWrap
+:SatayChickenWrap rdf:type owl:Class ;
+                  rdfs:subClassOf [ owl:intersectionOf ( :ReadyToEatProduct
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :hasDirectIngredient ;
+                                                           owl:someValuesFrom :ChickenMeat
+                                                         ]
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :hasDirectIngredient ;
+                                                           owl:someValuesFrom :SataySauce
+                                                         ]
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :hasDirectIngredient ;
+                                                           owl:someValuesFrom :Tortilla
+                                                         ]
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :requiresCondition ;
+                                                           owl:hasValue :chilled
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty :hasDirectIngredient ;
+                                    owl:allValuesFrom [ rdf:type owl:Class ;
+                                                        owl:unionOf ( :ChickenMeat
+                                                                      :SataySauce
+                                                                      :Tortilla
+                                                                    )
+                                                      ]
+                                  ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SataySauce
+:SataySauce rdf:type owl:Class ;
+            rdfs:subClassOf [ owl:intersectionOf ( :CompositeIngredient
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :hasDirectIngredient ;
+                                                     owl:someValuesFrom :Peanut
+                                                   ]
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :hasDirectIngredient ;
+                                                     owl:someValuesFrom :SoySauce
+                                                   ]
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :hasDirectIngredient ;
+                                                     owl:someValuesFrom :Sugar
+                                                   ]
+                                                 ) ;
+                              rdf:type owl:Class
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasDirectIngredient ;
+                              owl:allValuesFrom [ rdf:type owl:Class ;
+                                                  owl:unionOf ( :Peanut
+                                                                :SoySauce
+                                                                :Sugar
+                                                              )
+                                                ]
+                            ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel
+:ShelfLevel rdf:type owl:Class ;
+            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                              owl:onProperty :directPartOf ;
+                              owl:someValuesFrom :StorageUnit
+                            ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SoySauce
+:SoySauce rdf:type owl:Class ;
+          rdfs:subClassOf [ owl:intersectionOf ( :CompositeIngredient
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :Salt
+                                                 ]
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :Soybean
+                                                 ]
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :Water
+                                                 ]
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :WheatFlour
+                                                 ]
+                                               ) ;
+                            rdf:type owl:Class
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasDirectIngredient ;
+                            owl:allValuesFrom [ rdf:type owl:Class ;
+                                                owl:unionOf ( :Salt
+                                                              :Soybean
+                                                              :Water
+                                                              :WheatFlour
+                                                            )
+                                              ]
+                          ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Soybean
+:Soybean rdf:type owl:Class ;
+         rdfs:subClassOf :VeganIngredient ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :containsAllergen ;
+                           owl:hasValue :soybeans
+                         ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageCondition
+:StorageCondition rdf:type owl:Class ;
+                  owl:equivalentClass [ rdf:type owl:Class ;
+                                        owl:oneOf ( :ambient
+                                                    :chilled
+                                                    :frozen
+                                                  )
+                                      ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit
+:StorageUnit rdf:type owl:Class ;
+             rdfs:subClassOf [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :directPartOf ;
+                                                      owl:someValuesFrom :StoreZone
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :providesCondition ;
+                                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                      owl:onClass :StorageCondition
+                                                    ]
+                                                  ) ;
+                               rdf:type owl:Class
+                             ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone
+:StoreZone rdf:type owl:Class ;
+           rdfs:subClassOf [ rdf:type owl:Restriction ;
+                             owl:onProperty :directPartOf ;
+                             owl:someValuesFrom :Supermarket
+                           ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Sugar
+:Sugar rdf:type owl:Class ;
+       rdfs:subClassOf :VeganIngredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supermarket
+:Supermarket rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier
+:Supplier rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SupplierWithRecall
+:SupplierWithRecall rdf:type owl:Class ;
+                    owl:equivalentClass [ owl:intersectionOf ( :Supplier
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty [ owl:inverseOf :suppliedBy
+                                                                                ] ;
+                                                                 owl:someValuesFrom :RecalledBatch
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureAlertProduct
+:TemperatureAlertProduct rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty :storedIn ;
+                                                                      owl:someValuesFrom :TemperatureBreachUnit
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureBreachUnit
+:TemperatureBreachUnit rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( :StorageUnit
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :hasTemperatureStatus ;
+                                                                    owl:hasValue :tooWarm
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureStatus
+:TemperatureStatus rdf:type owl:Class ;
+                   owl:equivalentClass [ rdf:type owl:Class ;
+                                         owl:oneOf ( :tooWarm
+                                                     :withinRange
+                                                   )
+                                       ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tomato
+:Tomato rdf:type owl:Class ;
+        rdfs:subClassOf :VeganIngredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TomatoSauce
+:TomatoSauce rdf:type owl:Class ;
+             rdfs:subClassOf [ owl:intersectionOf ( :CompositeIngredient
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :OliveOil
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :Salt
+                                                    ]
+                                                    [ rdf:type owl:Restriction ;
+                                                      owl:onProperty :hasDirectIngredient ;
+                                                      owl:someValuesFrom :Tomato
+                                                    ]
+                                                  ) ;
+                               rdf:type owl:Class
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasDirectIngredient ;
+                               owl:allValuesFrom [ rdf:type owl:Class ;
+                                                   owl:unionOf ( :OliveOil
+                                                                 :Salt
+                                                                 :Tomato
+                                                               )
+                                                 ]
+                             ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tortilla
+:Tortilla rdf:type owl:Class ;
+          rdfs:subClassOf [ owl:intersectionOf ( :CompositeIngredient
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :OliveOil
+                                                 ]
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :Salt
+                                                 ]
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :Water
+                                                 ]
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :hasDirectIngredient ;
+                                                   owl:someValuesFrom :WheatFlour
+                                                 ]
+                                               ) ;
+                            rdf:type owl:Class
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasDirectIngredient ;
+                            owl:allValuesFrom [ rdf:type owl:Class ;
+                                                owl:unionOf ( :OliveOil
+                                                              :Salt
+                                                              :Water
+                                                              :WheatFlour
+                                                            )
+                                              ]
+                          ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UndeclaredAllergenHazard
+:UndeclaredAllergenHazard rdf:type owl:Class ;
+                          owl:equivalentClass [ owl:intersectionOf ( :Hazard
+                                                                     [ rdf:type owl:Restriction ;
+                                                                       owl:onProperty :concernsAllergen ;
+                                                                       owl:someValuesFrom :Allergen
+                                                                     ]
+                                                                   ) ;
+                                                rdf:type owl:Class
+                                              ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnitWithFailedCheck
+:UnitWithFailedCheck rdf:type owl:Class ;
+                     owl:equivalentClass [ owl:intersectionOf ( :StorageUnit
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty [ owl:inverseOf :checksUnit
+                                                                                 ] ;
+                                                                  owl:someValuesFrom :FailedCheck
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct
+:UnsealedProduct rdf:type owl:Class ;
+                 rdfs:subClassOf :Product .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient
+:VeganIngredient rdf:type owl:Class ;
+                 rdfs:subClassOf [ owl:intersectionOf ( :VegetarianIngredient
+                                                        [ rdf:type owl:Class ;
+                                                          owl:complementOf :AnimalDerivedIngredient
+                                                        ]
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganProduct
+:VeganProduct rdf:type owl:Class ;
+              owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :hasDirectIngredient ;
+                                                           owl:someValuesFrom :Ingredient
+                                                         ]
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :hasDirectIngredient ;
+                                                           owl:allValuesFrom :VeganIngredient
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetableNoodleBox
+:VegetableNoodleBox rdf:type owl:Class ;
+                    rdfs:subClassOf [ owl:intersectionOf ( :ReadyToEatProduct
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :hasDirectIngredient ;
+                                                             owl:someValuesFrom :Peas
+                                                           ]
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :hasDirectIngredient ;
+                                                             owl:someValuesFrom :RiceNoodles
+                                                           ]
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :hasDirectIngredient ;
+                                                             owl:someValuesFrom :SoySauce
+                                                           ]
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :requiresCondition ;
+                                                             owl:hasValue :chilled
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty :hasDirectIngredient ;
+                                      owl:allValuesFrom [ rdf:type owl:Class ;
+                                                          owl:unionOf ( :Peas
+                                                                        :RiceNoodles
+                                                                        :SoySauce
+                                                                      )
+                                                        ]
+                                    ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient
+:VegetarianIngredient rdf:type owl:Class ;
+                      rdfs:subClassOf :Ingredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianProduct
+:VegetarianProduct rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasDirectIngredient ;
+                                                                owl:someValuesFrom :Ingredient
+                                                              ]
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasDirectIngredient ;
+                                                                owl:allValuesFrom :VegetarianIngredient
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Water
+:Water rdf:type owl:Class ;
+       rdfs:subClassOf :VeganIngredient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour
+:WheatFlour rdf:type owl:Class ;
+            rdfs:subClassOf :VeganIngredient ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :containsAllergen ;
+                              owl:hasValue :glutenCereals
+                            ] .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Yeast
+:Yeast rdf:type owl:Class ;
+       rdfs:subClassOf :VeganIngredient .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#alice
+:alice rdf:type owl:NamedIndividual ,
+                :Customer ;
+       :hasAllergy :peanuts .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient
+:ambient rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditDec
+:auditDec rdf:type owl:NamedIndividual ,
+                   :Audit .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditNov
+:auditNov rdf:type owl:NamedIndividual ,
+                   :Audit .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroom
+:backroom rdf:type owl:NamedIndividual ,
+                   :StoreZone ;
+          :directPartOf :store1 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroomShelf
+:backroomShelf rdf:type owl:NamedIndividual ,
+                        :StorageUnit ;
+               :directPartOf :backroom ;
+               :providesCondition :ambient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch42
+:batch42 rdf:type owl:NamedIndividual ,
+                  :Batch ;
+         :suppliedBy :supplierB .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch43
+:batch43 rdf:type owl:NamedIndividual ,
+                  :Batch ;
+         :suppliedBy :supplierB .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch44
+:batch44 rdf:type owl:NamedIndividual ,
+                  :Batch ;
+         :suppliedBy :supplierC .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch50
+:batch50 rdf:type owl:NamedIndividual ,
+                  :Batch ;
+         :suppliedBy :supplierA .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch60
+:batch60 rdf:type owl:NamedIndividual ,
+                  :Batch ;
+         :suppliedBy :supplierA .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#celery
+:celery rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check01
+:check01 rdf:type owl:NamedIndividual ,
+                  :SafetyCheck ;
+         :checksUnit :freezer1 ;
+         :hasOutcome :fail ;
+         :partOfAudit :auditNov .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check11
+:check11 rdf:type owl:NamedIndividual ,
+                  :SafetyCheck ;
+         :checksUnit :fridgeA ;
+         :hasOutcome :pass ;
+         :partOfAudit :auditDec .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check12
+:check12 rdf:type owl:NamedIndividual ,
+                  :SafetyCheck ;
+         :checksUnit :fridgeB ;
+         :hasOutcome :fail ;
+         :partOfAudit :auditDec .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check13
+:check13 rdf:type owl:NamedIndividual ,
+                  :SafetyCheck ;
+         :checksUnit :freezer1 ;
+         :hasOutcome :pass ;
+         :partOfAudit :auditDec .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check14
+:check14 rdf:type owl:NamedIndividual ,
+                  :SafetyCheck ;
+         :checksUnit :deliCounter ;
+         :hasOutcome :pass ;
+         :partOfAudit :auditDec .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check15
+:check15 rdf:type owl:NamedIndividual ,
+                  :SafetyCheck ;
+         :checksUnit :cheeseCounter ;
+         :hasOutcome :pass ;
+         :partOfAudit :auditDec .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check16
+:check16 rdf:type owl:NamedIndividual ,
+                  :SafetyCheck ;
+         :checksUnit :freeFromFridge ;
+         :hasOutcome :pass ;
+         :partOfAudit :auditDec .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#cheeseCounter
+:cheeseCounter rdf:type owl:NamedIndividual ,
+                        :StorageUnit ;
+               :directPartOf :deli ;
+               :providesCondition :chilled .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled
+:chilled rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilledAisle
+:chilledAisle rdf:type owl:NamedIndividual ,
+                       :StoreZone ;
+              :directPartOf :store1 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#coldRoom
+:coldRoom rdf:type owl:NamedIndividual ,
+                   :StorageUnit ;
+          :directPartOf :backroom ;
+          :providesCondition :chilled .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#crustaceans
+:crustaceans rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deli
+:deli rdf:type owl:NamedIndividual ,
+               :StoreZone ;
+      :directPartOf :store1 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deliCounter
+:deliCounter rdf:type owl:NamedIndividual ,
+                      :StorageUnit ;
+             :directPartOf :deli ;
+             :providesCondition :chilled .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs
+:eggs rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA1
+:fA1 rdf:type owl:NamedIndividual ,
+              :ShelfLevel ;
+     :directPartOf :fridgeA ;
+     :directlyBelow :fA2 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA2
+:fA2 rdf:type owl:NamedIndividual ,
+              :ShelfLevel ;
+     :directPartOf :fridgeA ;
+     :directlyBelow :fA3 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA3
+:fA3 rdf:type owl:NamedIndividual ,
+              :ShelfLevel ;
+     :directPartOf :fridgeA .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fB1
+:fB1 rdf:type owl:NamedIndividual ,
+              :ShelfLevel ;
+     :directPartOf :fridgeB .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fail
+:fail rdf:type owl:NamedIndividual ;
+      owl:differentFrom :pass .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish
+:fish rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromAisle
+:freeFromAisle rdf:type owl:NamedIndividual ,
+                        :StoreZone ;
+               :directPartOf :store1 ;
+               :excludesAllergen :listedNuts ,
+                                 :peanuts .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromFridge
+:freeFromFridge rdf:type owl:NamedIndividual ,
+                         :StorageUnit ;
+                :directPartOf :freeFromAisle ;
+                :providesCondition :chilled .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromShelf
+:freeFromShelf rdf:type owl:NamedIndividual ,
+                        :StorageUnit ;
+               :directPartOf :freeFromAisle ;
+               :providesCondition :ambient .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freezer1
+:freezer1 rdf:type owl:NamedIndividual ,
+                   :StorageUnit ;
+          :directPartOf :frozenAisle ;
+          :hasTemperatureStatus :withinRange ;
+          :providesCondition :frozen .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeA
+:fridgeA rdf:type owl:NamedIndividual ,
+                  :StorageUnit ;
+         :directPartOf :chilledAisle ;
+         :hasTemperatureStatus :withinRange ;
+         :providesCondition :chilled .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeB
+:fridgeB rdf:type owl:NamedIndividual ,
+                  :StorageUnit ;
+         :directPartOf :chilledAisle ;
+         :hasTemperatureStatus :tooWarm ;
+         :providesCondition :chilled .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen
+:frozen rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozenAisle
+:frozenAisle rdf:type owl:NamedIndividual ,
+                      :StoreZone ;
+             :directPartOf :store1 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals
+:glutenCereals rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#gummies_0007
+:gummies_0007 rdf:type owl:NamedIndividual ,
+                       :FruitGummies ;
+              :storedIn :freeFromShelf .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#gummies_0008
+:gummies_0008 rdf:type owl:NamedIndividual ,
+                       :FruitGummies ,
+                       :PastBestBeforeProduct ;
+              :storedIn :fridgeB .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts
+:listedNuts rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listeria
+:listeria rdf:type owl:NamedIndividual ,
+                   :BiologicalHazard .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#lupin
+:lupin rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk
+:milk rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#molluscs
+:molluscs rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mustard
+:mustard rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#noodleBox_0012
+:noodleBox_0012 rdf:type owl:NamedIndividual ,
+                         :VegetableNoodleBox ;
+                :fromBatch :batch60 ;
+                :storedOn :fA2 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#noodleBox_0014
+:noodleBox_0014 rdf:type owl:NamedIndividual ,
+                         :VegetableNoodleBox ;
+                :storedIn :backroomShelf .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#noodleBox_0015
+:noodleBox_0015 rdf:type owl:NamedIndividual ,
+                         :VegetableNoodleBox ;
+                :fromBatch :batch50 ;
+                :storedIn :freeFromFridge .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#oatBar_0031
+:oatBar_0031 rdf:type owl:NamedIndividual ,
+                      :HoneyOatBar ;
+             :storedIn :freeFromShelf .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#parmesan_0600
+:parmesan_0600 rdf:type owl:NamedIndividual ,
+                        :ParmesanWedge ,
+                        :UnsealedProduct ;
+               :storedIn :cheeseCounter .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass
+:pass rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts
+:peanuts rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peas_0500
+:peas_0500 rdf:type owl:NamedIndividual ,
+                    :FrozenPeas ;
+           :storedIn :freezer1 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pie_0700
+:pie_0700 rdf:type owl:NamedIndividual ,
+                   :MysteryPie ;
+          :storedIn :backroomShelf .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pizza_0412
+:pizza_0412 rdf:type owl:NamedIndividual ,
+                     :MargheritaPizza ;
+            :storedOn :fA2 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pizza_0413
+:pizza_0413 rdf:type owl:NamedIndividual ,
+                     :MargheritaPizza ;
+            :storedIn :freezer1 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#rawChicken_0101
+:rawChicken_0101 rdf:type owl:NamedIndividual ,
+                          :RawChickenBreast ,
+                          :UnsealedProduct ;
+                 :adjacentTo :salad_0201 ,
+                             :salad_0202 ;
+                 :contaminatedWith :salmonella ;
+                 :storedIn :deliCounter .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#rawChicken_0102
+:rawChicken_0102 rdf:type owl:NamedIndividual ,
+                          :RawChickenBreast ,
+                          :UnsealedProduct ;
+                 :storedOn :fA3 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recall7
+:recall7 rdf:type owl:NamedIndividual ,
+                  :Recall ;
+         :hasRecallReason :listeria ;
+         :recallsBatch :batch42 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recall9
+:recall9 rdf:type owl:NamedIndividual ,
+                  :Recall ;
+         :hasRecallReason :undeclaredPeanut ;
+         :recallsBatch :batch50 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0201
+:salad_0201 rdf:type owl:NamedIndividual ,
+                     :CaesarSalad ,
+                     :UnsealedProduct ;
+            :adjacentTo :salad_0204 ;
+            :storedIn :deliCounter .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0202
+:salad_0202 rdf:type owl:NamedIndividual ,
+                     :CaesarSalad ,
+                     :PastUseByProduct ;
+            :storedIn :deliCounter .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0204
+:salad_0204 rdf:type owl:NamedIndividual ,
+                     :CaesarSalad ,
+                     :UnsealedProduct ;
+            :adjacentTo :parmesan_0600 ;
+            :storedIn :deliCounter .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0300
+:salad_0300 rdf:type owl:NamedIndividual ,
+                     :CaesarSalad ;
+            :storedOn :fB1 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salmonella
+:salmonella rdf:type owl:NamedIndividual ,
+                     :BiologicalHazard .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sesame
+:sesame rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans
+:soybeans rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#store1
+:store1 rdf:type owl:NamedIndividual ,
+                 :Supermarket .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sulphites
+:sulphites rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierA
+:supplierA rdf:type owl:NamedIndividual ,
+                    :Supplier .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierB
+:supplierB rdf:type owl:NamedIndividual ,
+                    :Supplier .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierC
+:supplierC rdf:type owl:NamedIndividual ,
+                    :Supplier .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#tooWarm
+:tooWarm rdf:type owl:NamedIndividual ;
+         owl:differentFrom :withinRange .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#undeclaredPeanut
+:undeclaredPeanut rdf:type owl:NamedIndividual ,
+                           :Hazard ;
+                  :concernsAllergen :peanuts .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#withinRange
+:withinRange rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#wrap_0088
+:wrap_0088 rdf:type owl:NamedIndividual ,
+                    :SatayChickenWrap ,
+                    :UnsealedProduct ;
+           :fromBatch :batch42 ;
+           :storedOn :fA1 .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#wrap_0089
+:wrap_0089 rdf:type owl:NamedIndividual ,
+                    :SatayChickenWrap ;
+           :fromBatch :batch43 ;
+           :storedIn :fridgeA .
+
+
+###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#wrap_0090
+:wrap_0090 rdf:type owl:NamedIndividual ,
+                    :SatayChickenWrap ;
+           :fromBatch :batch44 ;
+           :storedIn :freeFromFridge .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ owl:intersectionOf ( :CompositeIngredient
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasDirectIngredient ;
+                         owl:allValuesFrom :VeganIngredient
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :VeganIngredient
+] .
+
+
+[ owl:intersectionOf ( :CompositeIngredient
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasDirectIngredient ;
+                         owl:allValuesFrom :VegetarianIngredient
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :VegetarianIngredient
+] .
+
+
+[ owl:intersectionOf ( :Ingredient
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasIngredient ;
+                         owl:someValuesFrom :AnimalDerivedIngredient
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :AnimalDerivedIngredient
+] .
+
+
+[ owl:intersectionOf ( :Ingredient
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasIngredient ;
+                         owl:someValuesFrom :NonVegetarianIngredient
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :NonVegetarianIngredient
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :celery
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :celery
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :crustaceans
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :crustaceans
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :eggs
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :eggs
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :fish
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :fish
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :glutenCereals
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :glutenCereals
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :listedNuts
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :listedNuts
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :lupin
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :lupin
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :milk
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :milk
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :molluscs
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :molluscs
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :mustard
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :mustard
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :peanuts
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :peanuts
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :sesame
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :sesame
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :soybeans
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :soybeans
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :Product
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :storedIn ;
+                         owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                              owl:onProperty :excludesAllergen ;
+                                              owl:hasValue :sulphites
+                                            ]
+                       ]
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAllergenRisk ;
+                         owl:hasValue :sulphites
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :FreeFromViolationProduct
+] .
+
+
+[ owl:intersectionOf ( :UnsealedProduct
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :adjacentTo ;
+                         owl:someValuesFrom [ owl:intersectionOf ( :PossiblyContaminatedProduct
+                                                                   :UnsealedProduct
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ]
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf :PossiblyContaminatedProduct
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Allergen
+                :Audit
+                :Batch
+                :CheckOutcome
+                :Customer
+                :Hazard
+                :Ingredient
+                :Location
+                :Product
+                :Recall
+                :SafetyCheck
+                :StorageCondition
+                :Supplier
+                :TemperatureStatus
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :ambient
+                        :chilled
+                        :frozen
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :celery
+                        :crustaceans
+                        :eggs
+                        :fish
+                        :glutenCereals
+                        :listedNuts
+                        :lupin
+                        :milk
+                        :molluscs
+                        :mustard
+                        :peanuts
+                        :sesame
+                        :soybeans
+                        :sulphites
+                      )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi

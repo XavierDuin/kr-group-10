@@ -1,0 +1,3317 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#"
+     xml:base="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:supermarket-safety="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#adjacentTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#adjacentTo">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#checksUnit -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#checksUnit">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#concernsAllergen -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#concernsAllergen">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FoodEntity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#contaminatedWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#contaminatedWith">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#directPartOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#directPartOf">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#partOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#directlyBelow -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#directlyBelow">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#isBelow"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromBatch -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromBatch">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromSupplier -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromSupplier">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromBatch"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#suppliedBy"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FoodEntity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromBatch"/>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recallsBatch"/>
+            </rdf:Description>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasRecallReason"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#concernsAllergen"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Customer"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasIngredient"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FoodEntity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasIngredient -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasIngredient">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FoodEntity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasOutcome -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasOutcome">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CheckOutcome"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasRecallReason -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasRecallReason">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Recall"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasTemperatureStatus -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasTemperatureStatus">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureStatus"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#isBelow -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#isBelow">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mayContainAllergen -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mayContainAllergen">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FoodEntity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#partOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#partOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Location"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Location"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#partOfAudit -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#partOfAudit">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Audit"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#providesCondition -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#providesCondition">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageCondition"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recallsBatch -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recallsBatch">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Recall"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageCondition"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedBelow -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedBelow">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedOn"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#isBelow"/>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedOn"/>
+            </rdf:Description>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Location"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#partOf"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedOn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedOn">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#suppliedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#suppliedBy">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#celery"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#crustaceans"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#lupin"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#molluscs"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mustard"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sesame"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sulphites"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AllergenContainingProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AllergenContainingProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AmbientStorageUnit -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AmbientStorageUnit">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#providesCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Anchovy -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Anchovy">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalRennet -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalRennet">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Audit -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Audit"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#suppliedBy"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#BiologicalHazard -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#BiologicalHazard">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarDressing -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarDressing">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Anchovy"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#HensEgg"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#OliveOil"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Anchovy"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#HensEgg"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#OliveOil"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarSalad -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarSalad">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarDressing"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChickenMeat"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Lettuce"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Parmesan"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarDressing"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChickenMeat"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Lettuce"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Parmesan"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CheckOutcome -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CheckOutcome">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fail"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChickenMeat -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChickenMeat">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChilledProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChilledProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ContaminatedProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ContaminatedProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#contaminatedWith"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PossiblyContaminatedProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CowsMilk -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CowsMilk">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CrossContaminationRiskProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CrossContaminationRiskProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#adjacentTo"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawAnimalProduct"/>
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedBelow"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawAnimalProduct"/>
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Customer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Customer"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Dough -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Dough">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Water"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Yeast"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Water"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Yeast"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FailedCheck -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FailedCheck">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasOutcome"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fail"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FoodEntity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FoodEntity">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Freezer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Freezer">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#providesCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FrozenPeas -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FrozenPeas">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peas"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peas"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FrozenProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FrozenProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FruitGummies -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FruitGummies">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Gelatin"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Sugar"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:complementOf>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+                    </owl:Restriction>
+                </owl:complementOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Gelatin"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Sugar"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Gelatin -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Gelatin">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#HensEgg -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#HensEgg">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Honey -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Honey">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#HoneyOatBar -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#HoneyOatBar">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Honey"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Oats"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Sugar"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mayContainAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Honey"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Oats"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Sugar"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Lettuce -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Lettuce">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Location -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Location">
+        <owl:disjointUnionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supermarket"/>
+        </owl:disjointUnionOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MargheritaPizza -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MargheritaPizza">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Dough"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Mozzarella"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TomatoSauce"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Dough"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Mozzarella"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TomatoSauce"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MicrobialRennet -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MicrobialRennet">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MisstoredProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MisstoredProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChilledProduct"/>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+                                            <owl:Class>
+                                                <owl:complementOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Refrigerator"/>
+                                            </owl:Class>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FrozenProduct"/>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+                                            <owl:Class>
+                                                <owl:complementOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Freezer"/>
+                                            </owl:Class>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Mozzarella -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Mozzarella">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CowsMilk"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MicrobialRennet"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CowsMilk"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MicrobialRennet"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MysteryPie -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MysteryPie">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+                    <owl:Class>
+                        <owl:complementOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient"/>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Oats -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Oats">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#OliveOil -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#OliveOil">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Parmesan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Parmesan">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalRennet"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CowsMilk"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalRennet"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CowsMilk"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ParmesanWedge -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ParmesanWedge">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Parmesan"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Parmesan"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PastBestBeforeProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PastBestBeforeProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PastUseByProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PastUseByProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peanut -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peanut">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peas -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peas">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PossiblyContaminatedProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PossiblyContaminatedProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductToInspect -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductToInspect">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromSupplier"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SupplierWithRecall"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductToRemove -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductToRemove">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PastUseByProduct"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RecalledProduct"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductWithAlert -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductWithAlert">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ContaminatedProduct"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CrossContaminationRiskProduct"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MisstoredProduct"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductToInspect"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ProductToRemove"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureAlertProduct"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawAnimalProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawAnimalProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawChickenBreast -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawChickenBreast">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawAnimalProduct"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChickenMeat"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChickenMeat"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Recall -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Recall">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recallsBatch"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RecalledBatch -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RecalledBatch">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+                    <owl:Restriction>
+                        <owl:onProperty>
+                            <rdf:Description>
+                                <owl:inverseOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recallsBatch"/>
+                            </rdf:Description>
+                        </owl:onProperty>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Recall"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RecalledProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RecalledProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fromBatch"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RecalledBatch"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Refrigerator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Refrigerator">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#providesCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RiceNoodles -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RiceNoodles">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#checksUnit"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasOutcome"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CheckOutcome"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#partOfAudit"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Audit"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SatayChickenWrap -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SatayChickenWrap">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChickenMeat"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SataySauce"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tortilla"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ChickenMeat"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SataySauce"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tortilla"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SataySauce -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SataySauce">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peanut"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SoySauce"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Sugar"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peanut"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SoySauce"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Sugar"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#directPartOf"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SoySauce -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SoySauce">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Soybean"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Water"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Soybean"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Water"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Soybean -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Soybean">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageCondition -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageCondition">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#directPartOf"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#providesCondition"/>
+                        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                        <owl:onClass rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageCondition"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#directPartOf"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supermarket"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Sugar -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Sugar">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supermarket -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supermarket"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SupplierWithRecall -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SupplierWithRecall">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier"/>
+                    <owl:Restriction>
+                        <owl:onProperty>
+                            <rdf:Description>
+                                <owl:inverseOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#suppliedBy"/>
+                            </rdf:Description>
+                        </owl:onProperty>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RecalledBatch"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureAlertProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureAlertProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureBreachUnit"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureBreachUnit -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureBreachUnit">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasTemperatureStatus"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#tooWarm"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureStatus -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureStatus">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#tooWarm"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#withinRange"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tomato -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tomato">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TomatoSauce -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TomatoSauce">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#OliveOil"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tomato"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#OliveOil"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tomato"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tortilla -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Tortilla">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#OliveOil"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Water"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#OliveOil"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Salt"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Water"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UndeclaredAllergenHazard -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UndeclaredAllergenHazard">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#concernsAllergen"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnitWithFailedCheck -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnitWithFailedCheck">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+                    <owl:Restriction>
+                        <owl:onProperty>
+                            <rdf:Description>
+                                <owl:inverseOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#checksUnit"/>
+                            </rdf:Description>
+                        </owl:onProperty>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FailedCheck"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient"/>
+                    <owl:Class>
+                        <owl:complementOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetableNoodleBox -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetableNoodleBox">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ReadyToEatProduct"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peas"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RiceNoodles"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SoySauce"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#requiresCondition"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Peas"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RiceNoodles"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SoySauce"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                        <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Water -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Water">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#WheatFlour">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#containsAllergen"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Yeast -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Yeast">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#alice -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#alice">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Customer"/>
+        <hasAllergy rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditDec -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditDec">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Audit"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditNov -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditNov">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Audit"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroom -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroom">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#store1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroomShelf -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroomShelf">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroom"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch42 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch42">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierB"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch43 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch43">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierB"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch44 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch44">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierC"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch50 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch50">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierA"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch60 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch60">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierA"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#celery -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#celery"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check01 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check01">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <checksUnit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freezer1"/>
+        <hasOutcome rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fail"/>
+        <partOfAudit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditNov"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check11 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check11">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <checksUnit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeA"/>
+        <hasOutcome rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass"/>
+        <partOfAudit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditDec"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check12 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check12">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <checksUnit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeB"/>
+        <hasOutcome rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fail"/>
+        <partOfAudit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditDec"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check13 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check13">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <checksUnit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freezer1"/>
+        <hasOutcome rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass"/>
+        <partOfAudit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditDec"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check14 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check14">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <checksUnit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deliCounter"/>
+        <hasOutcome rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass"/>
+        <partOfAudit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditDec"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check15 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check15">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <checksUnit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#cheeseCounter"/>
+        <hasOutcome rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass"/>
+        <partOfAudit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditDec"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check16 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#check16">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+        <checksUnit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromFridge"/>
+        <hasOutcome rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass"/>
+        <partOfAudit rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#auditDec"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#cheeseCounter -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#cheeseCounter">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deli"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilledAisle -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilledAisle">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#store1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#coldRoom -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#coldRoom">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroom"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#crustaceans -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#crustaceans"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deli -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deli">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#store1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deliCounter -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deliCounter">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deli"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeA"/>
+        <directlyBelow rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA2"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeA"/>
+        <directlyBelow rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA3"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeA"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fB1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fB1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ShelfLevel"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeB"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fail -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fail">
+        <owl:differentFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromAisle -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromAisle">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#store1"/>
+        <excludesAllergen rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts"/>
+        <excludesAllergen rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromFridge -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromFridge">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromAisle"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromShelf -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromShelf">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromAisle"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freezer1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freezer1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozenAisle"/>
+        <hasTemperatureStatus rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#withinRange"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeA -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeA">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilledAisle"/>
+        <hasTemperatureStatus rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#withinRange"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeB -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeB">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageUnit"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilledAisle"/>
+        <hasTemperatureStatus rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#tooWarm"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozenAisle -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozenAisle">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StoreZone"/>
+        <directPartOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#store1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#gummies_0007 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#gummies_0007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FruitGummies"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromShelf"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#gummies_0008 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#gummies_0008">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FruitGummies"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PastBestBeforeProduct"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeB"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listeria -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listeria">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#BiologicalHazard"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#lupin -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#lupin"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#molluscs -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#molluscs"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mustard -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mustard"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#noodleBox_0012 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#noodleBox_0012">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetableNoodleBox"/>
+        <fromBatch rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch60"/>
+        <storedOn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA2"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#noodleBox_0014 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#noodleBox_0014">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetableNoodleBox"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroomShelf"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#noodleBox_0015 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#noodleBox_0015">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetableNoodleBox"/>
+        <fromBatch rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch50"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromFridge"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#oatBar_0031 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#oatBar_0031">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#HoneyOatBar"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromShelf"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#parmesan_0600 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#parmesan_0600">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ParmesanWedge"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#cheeseCounter"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pass"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peas_0500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peas_0500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FrozenPeas"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freezer1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pie_0700 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pie_0700">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MysteryPie"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#backroomShelf"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pizza_0412 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pizza_0412">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MargheritaPizza"/>
+        <storedOn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA2"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pizza_0413 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#pizza_0413">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#MargheritaPizza"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freezer1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#rawChicken_0101 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#rawChicken_0101">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawChickenBreast"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+        <adjacentTo rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0201"/>
+        <adjacentTo rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0202"/>
+        <contaminatedWith rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salmonella"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deliCounter"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#rawChicken_0102 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#rawChicken_0102">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#RawChickenBreast"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+        <storedOn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA3"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recall7 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recall7">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Recall"/>
+        <hasRecallReason rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listeria"/>
+        <recallsBatch rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch42"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recall9 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#recall9">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Recall"/>
+        <hasRecallReason rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#undeclaredPeanut"/>
+        <recallsBatch rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch50"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0201 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0201">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarSalad"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+        <adjacentTo rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0204"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deliCounter"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0202 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0202">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarSalad"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PastUseByProduct"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deliCounter"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0204 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0204">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarSalad"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+        <adjacentTo rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#parmesan_0600"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#deliCounter"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0300 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salad_0300">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CaesarSalad"/>
+        <storedOn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fB1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salmonella -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#salmonella">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#BiologicalHazard"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sesame -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sesame"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#store1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#store1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supermarket"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sulphites -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sulphites"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierA -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierA">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierB -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierB">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierC -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#supplierC">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#tooWarm -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#tooWarm">
+        <owl:differentFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#withinRange"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#undeclaredPeanut -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#undeclaredPeanut">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard"/>
+        <concernsAllergen rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#withinRange -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#withinRange"/>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#wrap_0088 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#wrap_0088">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SatayChickenWrap"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+        <fromBatch rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch42"/>
+        <storedOn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fA1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#wrap_0089 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#wrap_0089">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SatayChickenWrap"/>
+        <fromBatch rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch43"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fridgeA"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#wrap_0090 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#wrap_0090">
+        <rdf:type rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SatayChickenWrap"/>
+        <fromBatch rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#batch44"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#freeFromFridge"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VeganIngredient"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CompositeIngredient"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasDirectIngredient"/>
+                <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#VegetarianIngredient"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasIngredient"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#AnimalDerivedIngredient"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasIngredient"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#NonVegetarianIngredient"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#celery"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#celery"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#crustaceans"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#crustaceans"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#lupin"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#lupin"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#molluscs"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#molluscs"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mustard"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mustard"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sesame"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sesame"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sulphites"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sulphites"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#adjacentTo"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PossiblyContaminatedProduct"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#UnsealedProduct"/>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#PossiblyContaminatedProduct"/>
+    </owl:Class>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Allergen"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Audit"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Batch"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#CheckOutcome"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Customer"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Hazard"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Ingredient"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Location"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Recall"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#SafetyCheck"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#StorageCondition"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Supplier"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#TemperatureStatus"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#ambient"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#chilled"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#frozen"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#celery"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#crustaceans"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#lupin"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#molluscs"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mustard"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sesame"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sulphites"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
+
