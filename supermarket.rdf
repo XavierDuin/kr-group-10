@@ -959,6 +959,325 @@
     <!-- http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct -->
 
     <owl:Class rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#celery"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#celery"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#crustaceans"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#crustaceans"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#eggs"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#fish"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#glutenCereals"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#listedNuts"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#lupin"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#lupin"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#milk"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#molluscs"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#molluscs"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mustard"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#mustard"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#peanuts"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sesame"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sesame"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#soybeans"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#hasAllergenRisk"/>
+                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sulphites"/>
+                                    </owl:Restriction>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#storedIn"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:intersectionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromZone"/>
+                                                    <owl:Restriction>
+                                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#excludesAllergen"/>
+                                                        <owl:hasValue rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#sulphites"/>
+                                                    </owl:Restriction>
+                                                </owl:intersectionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#Product"/>
     </owl:Class>
     

@@ -1,0 +1,77 @@
+% Datalog side of the competency questions (Section 2.1 of the report).
+% These rules only read predicates from supermarket.rls, so run them together:
+% paste supermarket.rls and then this file into Nemo, or join the two files first.
+% Every query predicate starts with qX_Y for competency question X.Y.
+
+% Goal 1 - Product classification
+
+% CQ 1.1 Which products are vegan or vegetarian, and which contain a non-vegetarian ingredient?
+q1_1_veganType(?T) :- veganType(?T).
+q1_1_vegetarianType(?T) :- vegetarianType(?T).
+q1_1_nonVegetarianType(?T) :- nonVegetarianType(?T).
+q1_1_vegetarianItem(?P) :- vegetarianItem(?P).
+q1_1_nonVegetarianItem(?P) :- nonVegetarianItem(?P).
+
+% CQ 1.2 Which allergens does a product contain, including allergens in its ingredients?
+q1_2_typeContains(?T, ?A) :- productType(?T), containsAllergen(?T, ?A).
+q1_2_itemRisk(?P, ?A) :- stockItem(?P), hasAllergenRisk(?P, ?A).
+
+% CQ 1.3 Which products are safe for a customer with a peanut allergy?
+% Three answers: a recorded risk, verified no risk, or not enough information.
+q1_3_risk(?P) :- riskFor(?P, alice, peanuts).
+q1_3_noRecordedRisk(?P) :- noRecordedRiskFor(?P, alice, peanuts).
+q1_3_insufficientInfo(?P) :- insufficientInfoFor(?P, alice, peanuts).
+
+% Goal 2 - Cold-chain compliance
+
+% CQ 2.1 Which frozen or chilled products are stored in a unit known to provide a different condition?
+q2_1_misstored(?P, ?U) :- misstored(?P), storedIn(?P, ?U), storageUnit(?U).
+
+% CQ 2.2 Which products are stored in a unit whose sensor reports it is too warm?
+q2_2_temperatureAlert(?P, ?U) :- temperatureAlert(?P), storedIn(?P, ?U), storageUnit(?U),
+    hasTemperatureStatus(?U, tooWarm).
+
+% Goal 3 - Cross-contamination and allergen isolation
+
+% CQ 3.1 Which unsealed ready-to-eat products are stored below or next to unsealed raw animal products?
+q3_1_crossContamination(?P) :- crossContaminationRisk(?P).
+
+% CQ 3.2 Which products in an allergen-free zone contain or may contain an allergen the zone excludes?
+q3_2_freeFromViolation(?P, ?Z, ?A) :- freeFromViolation(?P, ?Z, ?A).
+
+% CQ 3.3 If one product is contaminated, which other products nearby may also be contaminated?
+q3_3_possiblyContaminated(?P) :- possiblyContaminated(?P), ~contaminated(?P).
+
+% Goal 4 - Recalls, expiry and audits
+
+% CQ 4.1 Which products must be removed because they are past their use-by date or from a recalled batch?
+q4_1_toRemove(?P) :- productToRemove(?P).
+
+% CQ 4.2 Which products come from the same batch or supplier as a recalled product?
+q4_2_sameBatch(?P, ?B) :- recalledProduct(?P), fromBatch(?P, ?B).
+q4_2_sameSupplier(?P, ?S) :- productToInspect(?P), fromBatch(?P, ?B), suppliedBy(?B, ?S).
+
+% CQ 4.3 For a given audit, which storage units failed their check and must be checked?
+q4_3_failed(?U) :- failedInCurrentAudit(?U).
+q4_3_unchecked(?U) :- uncheckedInCurrentAudit(?U).
+
+@output q1_1_veganType.
+@output q1_1_vegetarianType.
+@output q1_1_nonVegetarianType.
+@output q1_1_vegetarianItem.
+@output q1_1_nonVegetarianItem.
+@output q1_2_typeContains.
+@output q1_2_itemRisk.
+@output q1_3_risk.
+@output q1_3_noRecordedRisk.
+@output q1_3_insufficientInfo.
+@output q2_1_misstored.
+@output q2_2_temperatureAlert.
+@output q3_1_crossContamination.
+@output q3_2_freeFromViolation.
+@output q3_3_possiblyContaminated.
+@output q4_1_toRemove.
+@output q4_2_sameBatch.
+@output q4_2_sameSupplier.
+@output q4_3_failed.
+@output q4_3_unchecked.

@@ -1,0 +1,84 @@
+# OWL side of the competency questions (Section 2.1 of the report).
+# DL queries in Manchester syntax, for supermarket.ttl.
+# Run them in the Protege "DL Query" tab with a reasoner (HermiT) started,
+# and tick "Instances" (and "Subclasses" for the product-type questions).
+# Lines starting with # are comments; every other line is one query.
+
+# ---------------------------------------------------------------
+# Goal 1 - Product classification
+# ---------------------------------------------------------------
+
+# CQ 1.1 Which products are vegan or vegetarian, and which contain a non-vegetarian ingredient?
+VeganProduct
+VegetarianProduct
+NonVegetarianProduct
+NonVeganProduct
+
+# CQ 1.2 Which allergens does a product contain, including allergens in its ingredients?
+# Products that contain some allergen at all:
+AllergenContainingProduct
+# Products that contain one given allergen (swap peanuts for any other allergen):
+Product and (containsAllergen value peanuts)
+Product and (containsAllergen value glutenCereals)
+# All allergens of one given product (swap wrap_0088 for any other product):
+Allergen and (inverse (containsAllergen) value wrap_0088)
+
+# CQ 1.3 Which products are safe for a customer with a peanut allergy? [Datalog only]
+# OWL can list the products that are a risk:
+PeanutRiskProduct
+Product and (unsafeFor value alice)
+# OWL can only list products as peanut-free when that is stated or provable (open world):
+PeanutFreeProduct
+
+# ---------------------------------------------------------------
+# Goal 2 - Cold-chain compliance
+# ---------------------------------------------------------------
+
+# CQ 2.1 Which frozen or chilled products are stored in a unit known to provide a different condition?
+MisstoredProduct
+
+# CQ 2.2 Which products are stored in a unit whose sensor reports it is too warm?
+TemperatureAlertProduct
+
+# ---------------------------------------------------------------
+# Goal 3 - Cross-contamination and allergen isolation
+# ---------------------------------------------------------------
+
+# CQ 3.1 Which unsealed ready-to-eat products are stored below or next to unsealed raw animal products?
+CrossContaminationRiskProduct
+
+# CQ 3.2 Which products in an allergen-free zone contain or may contain an allergen the zone excludes?
+FreeFromViolationProduct
+# OWL cannot say "the same allergen" with a variable, so FreeFromViolationProduct is a
+# union with one case per allergen. The same check for a single allergen:
+Product and (hasAllergenRisk value peanuts) and (storedIn some (StoreZone and (excludesAllergen value peanuts)))
+Product and (hasAllergenRisk value listedNuts) and (storedIn some (StoreZone and (excludesAllergen value listedNuts)))
+
+# CQ 3.3 If one product is contaminated, which other products nearby may also be contaminated? [Datalog only]
+# OWL only finds the directly contaminated products, plus one step of spread.
+# It cannot repeat the step or check that both products are in the same unit.
+ContaminatedProduct
+UnsealedProduct and (adjacentTo some (ContaminatedProduct and UnsealedProduct))
+
+# ---------------------------------------------------------------
+# Goal 4 - Recalls, expiry and audits
+# ---------------------------------------------------------------
+
+# CQ 4.1 Which products must be removed because they are past their use-by date or from a recalled batch?
+ProductToRemove
+RecalledProduct
+PastUseByProduct
+
+# CQ 4.2 Which products come from the same batch or supplier as a recalled product? [Datalog only]
+# Same batch:
+Product and (fromBatch some RecalledBatch)
+# Same supplier (this also returns the recalled products themselves,
+# OWL cannot subtract them because "not RecalledProduct" is never proven):
+ProductToInspect
+SupplierWithRecall
+
+# CQ 4.3 For a given audit, which storage units failed their check and must be checked? [Datalog; OWL for failed checks]
+UnitFailedInCurrentAudit
+UnitWithFailedCheck
+# Units that were not checked: stays empty in OWL (open world, a check may just be unrecorded):
+StorageUnit and not UnitCheckedInCurrentAudit

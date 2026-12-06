@@ -654,6 +654,266 @@
 
 ###  http://www.semanticweb.org/defalt/ontologies/2026/11/supermarket-safety#FreeFromViolationProduct
 :FreeFromViolationProduct rdf:type owl:Class ;
+                          owl:equivalentClass [ owl:intersectionOf ( :Product
+                                                                     [ rdf:type owl:Class ;
+                                                                       owl:unionOf (
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :celery
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :celery
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :crustaceans
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :crustaceans
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :eggs
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :eggs
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :fish
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :fish
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :glutenCereals
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :glutenCereals
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :listedNuts
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :listedNuts
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :lupin
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :lupin
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :milk
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :milk
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :molluscs
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :molluscs
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :mustard
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :mustard
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :peanuts
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :peanuts
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :sesame
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :sesame
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :soybeans
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :soybeans
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasAllergenRisk ;
+                                          owl:hasValue :sulphites
+                                        ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :storedIn ;
+                                          owl:someValuesFrom [ owl:intersectionOf ( :FreeFromZone
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty :excludesAllergen ;
+                                                                                      owl:hasValue :sulphites
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ]
+                                        ]
+                                      ) ;
+                 rdf:type owl:Class
+               ]
+                                                                                   )
+                                                                     ]
+                                                                   ) ;
+                                                rdf:type owl:Class
+                                              ] ;
                           rdfs:subClassOf :Product .
 
 
