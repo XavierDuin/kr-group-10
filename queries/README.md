@@ -52,7 +52,7 @@ These were checked with a small stand-in evaluator, not with Nemo yet. Run them 
 
 ## OWL results
 
-From `run_owl_queries.py` (HermiT): the ontology is **consistent** and has **no unsatisfiable classes**.
+The full output is saved in `results_owl.md` every time the script runs. From `run_owl_queries.py` (HermiT): the ontology is **consistent** and has **no unsatisfiable classes**.
 
 | CQ | Query | Instances |
 | --- | --- | --- |

@@ -74,10 +74,18 @@ except OwlReadyInconsistentOntologyError:
     print("Ontology is INCONSISTENT")
     raise SystemExit(1)
 
-print("Ontology is consistent")
 bad = [c.name for c in world.inconsistent_classes()]
+print("Ontology is consistent")
 print("Unsatisfiable classes:", ", ".join(bad) if bad else "none")
 print()
+
+# Results go to the terminal and to results_owl.md (a Markdown table)
+md = ["# OWL query results", "",
+      "Made by `run_owl_queries.py` with HermiT on `supermarket.rdf`. Don't edit by hand; rerun the script.", "",
+      "- Consistent: yes",
+      "- Unsatisfiable classes: " + (", ".join(bad) if bad else "none"), "",
+      "| CQ | Query | Instances | Subclasses |",
+      "| --- | --- | --- | --- |"]
 
 for (cq, text, expr), helper in zip(qlist, helpers):
     inst = sorted(i.name for i in helper.instances())
@@ -87,3 +95,10 @@ for (cq, text, expr), helper in zip(qlist, helpers):
     print("   instances: %s" % (", ".join(inst) if inst else "(none)"))
     if subs:
         print("   subclasses: %s" % ", ".join(subs))
+    md.append("| %s | `%s` | %s | %s |" % (cq, text, ", ".join(inst) or "(none)", ", ".join(subs)))
+
+out_file = os.path.join(HERE, "results_owl.md")
+with open(out_file, "w", encoding="utf8") as f:
+    f.write("\n".join(md) + "\n")
+print()
+print("Saved to", out_file)
